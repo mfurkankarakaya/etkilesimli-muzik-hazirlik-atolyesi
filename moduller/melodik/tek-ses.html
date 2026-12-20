@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tek Ses Tanıma | Etkileşimli Müzik Hazırlık Atölyesi</title>
+<meta name="theme-color" content="#0F1324">
+<link rel="stylesheet" href="../../cekirdek/css/tokens.css">
+<link rel="stylesheet" href="../../cekirdek/css/temel.css">
+<link rel="stylesheet" href="../../cekirdek/css/bilesenler.css">
+<link rel="stylesheet" href="../../cekirdek/css/modul.css">
+</head>
+<body data-kok="../../" data-kat="melodik" data-mod="tek-ses">
+<a class="atla" href="#m-icerik">İçeriğe geç</a>
+<div class="koyu">
+  <header id="ust"></header>
+  <section class="kap hero">
+    <p class="kicker" id="m-kicker"></p>
+    <h1>Tek Ses Tanıma</h1>
+    <p class="giris" id="m-ozet"></p>
+  </section>
+</div>
+<main class="kap" id="m-icerik">
+  <div class="mod-ust">
+    <div class="sekmeler" role="tablist" aria-label="Modül aşamaları">
+      <button class="sekme" role="tab" id="t-kesfet" data-sekme="kesfet" aria-controls="p-kesfet" aria-selected="true">Keşfet</button>
+      <button class="sekme" role="tab" id="t-ogren" data-sekme="ogren" aria-controls="p-ogren" aria-selected="false" tabindex="-1">Öğren</button>
+      <button class="sekme" role="tab" id="t-test" data-sekme="test" aria-controls="p-test" aria-selected="false" tabindex="-1">Test et</button>
+    </div>
+  </div>
+  <section class="panel-govde" id="p-kesfet" role="tabpanel" aria-labelledby="t-kesfet"></section>
+  <section class="panel-govde" id="p-ogren" role="tabpanel" aria-labelledby="t-ogren" hidden></section>
+  <section class="panel-govde" id="p-test" role="tabpanel" aria-labelledby="t-test" hidden></section>
+</main>
+<footer id="alt"></footer>
+<script src="../../cekirdek/js/util.js"></script>
+<script src="../../cekirdek/veri/moduller.js"></script>
+<script src="../../cekirdek/js/ses/motor.js"></script>
+<script src="../../cekirdek/js/ses/enstrumanlar.js"></script>
+<script src="../../cekirdek/js/kuram/perde.js"></script>
+<script src="../../cekirdek/js/kuram/uretici.js"></script>
+<script src="../../cekirdek/js/porte/glifler.js"></script>
+<script src="../../cekirdek/js/porte/porte.js"></script>
+<script src="../../cekirdek/js/arayuz/kabuk.js"></script>
+<script src="../../cekirdek/js/arayuz/enstruman-secici.js"></script>
+<script src="../../cekirdek/js/arayuz/anahtar-secici.js"></script>
+<script src="../../cekirdek/js/arayuz/klavye.js"></script>
+<script src="../../cekirdek/js/arayuz/modul-kabugu.js"></script>
+<script src="tek-ses.js"></script>
+</body>
+</html>

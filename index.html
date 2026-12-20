@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Etkileşimli Müzik Hazırlık Atölyesi</title>
+<meta name="description" content="Müzik okulu sınavlarına hazırlık: melodik ve ritmik işitme eğitimleri, sınav simülasyonu. Tarayıcıda, dış bağımlılık olmadan çalışır.">
+<meta name="theme-color" content="#0F1324">
+<link rel="stylesheet" href="cekirdek/css/tokens.css">
+<link rel="stylesheet" href="cekirdek/css/temel.css">
+<link rel="stylesheet" href="cekirdek/css/bilesenler.css">
+</head>
+<body data-kok="">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<div class="koyu">
+  <header id="ust"></header>
+
+  <section class="kap hero">
+    <p class="kicker">Müzik okulu sınavlarına hazırlık</p>
+    <h1><span class="a1">Keşfet.</span> <span class="a2">Öğren.</span> <span class="a3">Test et.</span></h1>
+    <p class="giris">Güzel Sanatlar Lisesi, konservatuvar ve müzik eğitimi sınavlarına kendi hızınızda hazırlanın. Sesler tarayıcınızda üretilir; internet bağlantısı, ses dosyası ya da hesap gerekmez.</p>
+    <div class="hero-dugmeler">
+      <a class="dugme k-melodik" href="kategoriler/melodik.html">Melodik Eğitimler</a>
+      <a class="dugme k-ritmik" href="kategoriler/ritmik.html">Ritmik Eğitimler</a>
+      <a class="dugme k-sinav" href="kategoriler/sinav.html">Sınav Simülasyonu</a>
+    </div>
+  </section>
+
+  <section class="serit" data-serit aria-labelledby="serit-baslik">
+    <div class="kap serit-bas">
+      <h2 id="serit-baslik">Modül şeridi</h2>
+      <button type="button" class="serit-duraklat" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+        <span>Kaydırmayı durdur</span>
+      </button>
+    </div>
+    <div class="serit-pencere"><div class="serit-ray"></div></div>
+  </section>
+</div>
+
+<main id="icerik">
+  <section class="kap bolum">
+    <div class="bolum-baslik">
+      <h2>Üç kategori, tek sıra</h2>
+      <p>Modüller pedagojik sırayla dizilidir: önce sesi ve vuruşu duyar, sonra yazar, en sonda sınav düzeninde denersiniz.</p>
+    </div>
+    <div class="kat-izgara">
+      <a class="kat-kart k-melodik" href="kategoriler/melodik.html">
+        <h3>Melodik Eğitimler</h3>
+        <p>Porte okumadan dört sese: tek ses, aralık, çift ses, akor, ezgi tekrarı ve sanal dikte.</p>
+        <span class="say" data-sayac="melodik"></span>
+      </a>
+      <a class="kat-kart k-ritmik" href="kategoriler/ritmik.html">
+        <h3>Ritmik Eğitimler</h3>
+        <p>Vuruş ve tempodan ritim tekrarı ve dikteye; bileşik ve aksak usullere kadar.</p>
+        <span class="say" data-sayac="ritmik"></span>
+      </a>
+      <a class="kat-kart k-sinav" href="kategoriler/sinav.html">
+        <h3>Sınav Simülasyonu</h3>
+        <p>Modül sınavları, kurum profiline göre karma deneme ve zayıf alan raporu.</p>
+        <span class="say" data-sayac="sinav"></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="kap bolum" style="padding-top:0">
+    <div class="bolum-baslik"><h2>Her modülde aynı yöntem</h2></div>
+    <div class="adimlar">
+      <div class="adim k-melodik"><span class="no">1</span><h3>Keşfet</h3><p>Konuyu dinleyerek ve dokunarak tanırsınız; kural size söylenmeden önce fark edersiniz.</p></div>
+      <div class="adim k-ritmik"><span class="no">2</span><h3>Öğren</h3><p>Kural adım adım gösterilir; seçtiğiniz enstrümanla tekrar tekrar duyarsınız.</p></div>
+      <div class="adim k-sinav"><span class="no">3</span><h3>Test et</h3><p>Sınav düzenine yakın sorular çözer, anında puan ve hata analizi alırsınız.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="alt"></footer>
+
+<script src="cekirdek/js/util.js"></script>
+<script src="cekirdek/veri/moduller.js"></script>
+<script src="cekirdek/js/arayuz/kart.js"></script>
+<script src="cekirdek/js/arayuz/kabuk.js"></script>
+<script src="cekirdek/js/arayuz/serit.js"></script>
+<script>
+  window.MHA.$$('[data-sayac]').forEach(function (e) {
+    e.textContent = window.MHA.kategoriModulleri(e.dataset.sayac).length + ' modül';
+  });
+</script>
+</body>
+</html>

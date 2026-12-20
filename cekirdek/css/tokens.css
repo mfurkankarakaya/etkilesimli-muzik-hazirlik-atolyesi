@@ -1,0 +1,39 @@
+/* Etkileşimli Müzik Hazırlık Atölyesi — tasarım jetonları
+   "Gece Stüdyosu & Fildişi": koyu mürekkep vitrin + sıcak fildişi çalışma yüzeyi */
+:root{
+  /* Zemin */
+  --ink:#0F1324; --ink-2:#1A2038; --ink-3:#242B4D; --ink-4:#2F3860;
+  --paper:#F8F5EF; --paper-2:#FFFFFF; --line:#E5DFD3;
+  --text:#0F1324; --muted:#55586B;
+  --text-on-dark:#EEF0FA; --muted-on-dark:#A9AECB;
+
+  /* Kategori renkleri (-a: koyu zeminde okunur açık ton) */
+  --melodik:#5B5BD6; --melodik-a:#A9A8FF;
+  --ritmik:#E8833A;  --ritmik-a:#FFB27A;
+  --sinav:#12A58A;   --sinav-a:#4FD6B5;
+
+  --dogru:#2FB67C; --yanlis:#E5566D; --odak:#5C7CFF;
+
+  /* Varsayılan kategori (sayfa/kart üzerinde .k-* ya da body[data-kat] ile değişir) */
+  --kat:var(--melodik); --kat-a:var(--melodik-a); --kat-yazi:#fff; --kat-isik:rgba(91,91,214,.45);
+
+  /* Yazı tipleri: dış bağımlılık yok */
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","DejaVu Serif",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,"DejaVu Sans",sans-serif;
+  --fs-body:clamp(.95rem,.9rem + .25vw,1.1rem);
+  --fs-h1:clamp(1.9rem,1.2rem + 3vw,3.6rem);
+  --fs-h2:clamp(1.35rem,1.1rem + 1.2vw,2rem);
+  --fs-h3:clamp(1.1rem,1rem + .5vw,1.35rem);
+  --fs-small:clamp(.78rem,.75rem + .15vw,.88rem);
+
+  /* Ölçüler */
+  --pad:clamp(1rem,4vw,2.5rem);
+  --kok-genislik:min(1180px,100% - 2 * var(--pad));
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --shadow-card:0 1px 0 rgba(255,255,255,.08) inset,0 18px 40px -18px rgba(5,8,25,.65);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+.k-melodik,body[data-kat="melodik"]{--kat:var(--melodik);--kat-a:var(--melodik-a);--kat-yazi:#fff;--kat-isik:rgba(91,91,214,.45)}
+.k-ritmik,body[data-kat="ritmik"]{--kat:var(--ritmik);--kat-a:var(--ritmik-a);--kat-yazi:#1C1208;--kat-isik:rgba(232,131,58,.4)}
+.k-sinav,body[data-kat="sinav"]{--kat:var(--sinav);--kat-a:var(--sinav-a);--kat-yazi:#04271F;--kat-isik:rgba(18,165,138,.4)}
