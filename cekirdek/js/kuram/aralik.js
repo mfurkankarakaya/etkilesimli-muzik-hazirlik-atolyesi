@@ -39,24 +39,34 @@
     if (!gecerli(adim, acc) || pos < -6 || pos > 14) return null;
     return { pos: pos, acc: acc, ad: P.ADLAR[adim] + P.isaret(acc), oktav: P.oktav(d2) };
   }
-  /* İki nota nesnesinin aralık adı (yazıma göre) */
+  /* İki nota nesnesinin aralık adı — her zaman YAZIMA göre (harf farkı + yarım ses). Tabloda olmayan uç birleşimler
+     yalnız yarım sese bakılarak yeniden adlandırılmaz; “çift artık / çift eksik” denir. */
   function adlandir(anahtar, k1, k2) {
-    var s = Math.abs(midiOf(anahtar, k2) - midiOf(anahtar, k1)), n = Math.abs(k2.pos - k1.pos);
-    return ad(n, s) || (s > 12 ? 'Oktavdan geniş aralık' : ad(STD_N[s], s));
+    var alt = k2.pos >= k1.pos ? k1 : k2, ust = alt === k1 ? k2 : k1, n = ust.pos - alt.pos, s = midiOf(anahtar, ust) - midiOf(anahtar, alt), tam, f;
+    if (n > 7 || s > 14) return 'Oktavdan geniş aralık';
+    if (ad(n, s)) return ad(n, s);
+    if (n === 0 && s === -1) return 'Artık 1’li';
+    tam = TAM_TABAN.hasOwnProperty(n); f = s - (tam ? TAM_TABAN[n] : BUYUK_TABAN[n]);
+    return (f > 0 ? 'Çift artık ' : 'Çift eksik ') + SON[n];
   }
   /* Yalnız MIDI numaraları biliniyorsa (klavye): iki notayı olağan aralık adına uyan yazımla döndürür.
-     Siyah tuşta ♯/♭ aralığa göre seçilir (Sol→La♯/Si♭ tuşu = Küçük 3’lü için Si♭). */
+     Siyah tuşta ♯/♭ aralığa göre seçilir (Sol→La♯/Si♭ tuşu = Küçük 3’lü için Si♭).
+     6 yarım ses iki türlü yazılabilir: Fa–Si artık 4’lü, Si–Fa eksik 5’lidir; değiştiricisi az olan yazım seçilir. */
   function ciftYazim(anahtar, a, b) {
     var s = Math.abs(b - a), yon = b >= a ? 1 : -1, n = STD_N[Math.min(s, 12)], en = null;
     var adaylar = SIYAH[pc(a)] ? (yon > 0 ? [false, true] : [true, false]) : [false];
-    adaylar.forEach(function (bemol, i) {
-      var k1 = konum(anahtar, a, bemol), k2 = ikinci(anahtar, k1, s, n, yon);
-      if (!k1 || !k2) return;
-      var puan = Math.abs(k1.acc) + Math.abs(k2.acc) + i * 0.1;
-      if (!en || puan < en.puan) en = { k1: k1, k2: k2, puan: puan };
+    (s === 6 ? [3, 4] : [n]).forEach(function (nn, j) {
+      adaylar.forEach(function (bemol, i) {
+        var k1 = konum(anahtar, a, bemol), k2 = ikinci(anahtar, k1, s, nn, yon);
+        if (!k1 || !k2) return;
+        var puan = Math.abs(k1.acc) + Math.abs(k2.acc) + i * 0.1 + j * 0.01;
+        if (!en || puan < en.puan) en = { k1: k1, k2: k2, n: nn, puan: puan };
+      });
     });
-    if (!en) { var x = konum(anahtar, a, false), y = konum(anahtar, b, b < a); return { k1: x, k2: y, ad: ad(n, s) || 'Oktavdan geniş aralık', s: s, n: n }; }
-    return { k1: en.k1, k2: en.k2, ad: adlandir(anahtar, en.k1, en.k2), s: s, n: n };
+    if (en) return { k1: en.k1, k2: en.k2, ad: adlandir(anahtar, en.k1, en.k2), s: s, n: en.n };
+    /* Olağan yazım porteye sığmıyor: eldeki yazımın gerçek adı verilir (Do–Sol♯ = Artık 5’li, “Küçük 6’lı” değil) */
+    var x = konum(anahtar, a, false), y = konum(anahtar, b, b < a) || konum(anahtar, b, b >= a);
+    return { k1: x, k2: y, ad: x && y ? adlandir(anahtar, x, y) : ad(n, s) || 'Oktavdan geniş aralık', s: s, n: x && y ? Math.abs(y.pos - x.pos) : n };
   }
   M.Aralik = { ad: ad, konum: konum, ikinci: ikinci, adlandir: adlandir, ciftYazim: ciftYazim, STD_N: STD_N };
 })(window.MHA);

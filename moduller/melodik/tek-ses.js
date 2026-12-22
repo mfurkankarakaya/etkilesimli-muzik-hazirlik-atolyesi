@@ -352,7 +352,6 @@
       var rb = M.$('#q-ref', panel); if (rb) rb.addEventListener('click', function () { cal(REF_MIDI[ayar.anahtar], { sure: 1.1 }); });
       M.$('#q-sen', panel).addEventListener('click', function () { if (durum && durum.verilen != null) cal(yakin(durum.verilen, durum.soru.midi), { sure: 1.1 }); });
       soru();
-      if (window.innerHeight < 520) M.$('.test-ust', panel).scrollIntoView({ block: 'start' });
     }
 
     /* verilen ses sınıfını, hedefe en yakın oktavda çal */
@@ -411,7 +410,7 @@
         var ver = yazim(yakin(verilenPc, s.midi), false).ad;
         gb.textContent = 'Duyduğun ses ' + dogruAd + ' idi (' + P.yerAdi(s.pos) + '); sen ' + ver + ' dedin. Portede yerine bak, tekrar dinle.';
         M.$('#q-sen', panel).hidden = false;
-        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus();
+        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
     }
     function adimBul(p) { for (var i = 0; i < 7; i++) if (SEMI[i] === p) return i; return null; }
@@ -430,6 +429,7 @@
       var d = durum.dogru, ort = (durum.sure / SORU).toFixed(1), yildiz = d >= 9 ? 3 : d >= 7 ? 2 : d >= 5 ? 1 : 0;
       var eski = M.depo.oku('tekses-en-iyi-' + ayar.seviye, 0), yeniRekor = d > eski;
       if (yeniRekor) M.depo.yaz('tekses-en-iyi-' + ayar.seviye, d);
+      M.Istatistik.yaz('tek-ses', d, SORU);
       durum = null;
       if (porte) { porte.yokEt(); porte = null; }
       if (klavye) { klavye.yokEt(); klavye = null; }

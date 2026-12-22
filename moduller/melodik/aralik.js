@@ -104,7 +104,7 @@
     }
     function sec(midi) {
       if (a == null || b != null) { a = midi; b = null; ka = null; kb = null; cal(midi, { sure: 1.0 }); klavye.gorunur(midi); }
-      else { b = midi; yazimBelirle(); calAralik(); klavye.gorunur(midi); }
+      else { b = midi; yazimBelirle(); cal(midi, { sure: 0.9 }); M.Ses.sonra(function () { cal([a, b], { es: true, sure: 1.9 }); }, 1000); klavye.gorunur(midi); }   /* yalnızca basılan 2. ses, kısa arayla ikisi birlikte (armonik) */
       bilgi(); ciz();
     }
     function hazir(s) {
@@ -362,7 +362,6 @@
       M.$('#q-dinle', panel).addEventListener('click', function () { if (durum.soru) soruCal(durum.soru, durum.soru.s); });
       M.$('#q-sen', panel).addEventListener('click', function () { if (durum && durum.verilen != null) soruCal(durum.soru, durum.verilen); });
       soru();
-      if (window.innerHeight < 520) M.$('.test-ust', panel).scrollIntoView({ block: 'start' });
     }
 
     /* aynı kök ve yönle, istenen aralığı çalar */
@@ -406,7 +405,7 @@
         gb.className = 'geri-bildirim yanlis';
         gb.textContent = 'Duyduğun aralık ' + q.I.ad + ' idi (' + q.s + ' yarım ses); sen ' + adS(s).ad + ' dedin. İki notaya bak, ikisini de dinle.';
         M.$('#q-sen', panel).hidden = false;
-        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus();
+        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
     }
 
@@ -423,6 +422,7 @@
       var d = durum.dogru, ort = (durum.sure / SORU).toFixed(1), yildiz = d >= 9 ? 3 : d >= 7 ? 2 : d >= 5 ? 1 : 0;
       var eski = M.depo.oku('aralik-en-iyi-' + ayar.seviye, 0), yeniRekor = d > eski;
       if (yeniRekor) M.depo.yaz('aralik-en-iyi-' + ayar.seviye, d);
+      M.Istatistik.yaz('aralik', d, SORU);
       durum = null;
       if (porte) { porte.yokEt(); porte = null; }
       yonerge('Sonucunu gör; tekrar dene ya da sıradaki modüle geç.');

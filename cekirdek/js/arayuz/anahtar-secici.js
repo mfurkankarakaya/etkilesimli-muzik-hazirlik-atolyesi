@@ -41,7 +41,7 @@
         if (!k || !e.target.matches('[data-k],[data-t]')) return;
         e.preventDefault();
         var grup = e.target.matches('[data-k]') ? ana : alt, i = grup.indexOf(e.target), h = grup[(i + k + grup.length) % grup.length];
-        h.focus(); h.click();
+        h.focus({ preventScroll: true }); h.click();
       });
       ciz();
       return { get deger() { return deger; }, ayarla: function (id) { ayarla(id, true); } };

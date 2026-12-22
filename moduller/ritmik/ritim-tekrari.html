@@ -20,11 +20,39 @@
     <p class="giris" id="m-ozet"></p>
   </section>
 </div>
-<main class="kap" id="m-icerik"></main>
+<main class="kap" id="m-icerik">
+  <div class="mod-ust">
+    <div class="sekmeler" role="tablist" aria-label="Modül aşamaları">
+      <button class="sekme" role="tab" id="t-kesfet" data-sekme="kesfet" aria-controls="p-kesfet" aria-selected="true">Keşfet</button>
+      <button class="sekme" role="tab" id="t-ogren" data-sekme="ogren" aria-controls="p-ogren" aria-selected="false" tabindex="-1">Öğren</button>
+      <button class="sekme" role="tab" id="t-test" data-sekme="test" aria-controls="p-test" aria-selected="false" tabindex="-1">Test et</button>
+    </div>
+  </div>
+  <section class="panel-govde" id="p-kesfet" role="tabpanel" aria-labelledby="t-kesfet"></section>
+  <section class="panel-govde" id="p-ogren" role="tabpanel" aria-labelledby="t-ogren" hidden></section>
+  <section class="panel-govde" id="p-test" role="tabpanel" aria-labelledby="t-test" hidden></section>
+</main>
 <footer id="alt"></footer>
 <script src="../../cekirdek/js/util.js"></script>
 <script src="../../cekirdek/veri/moduller.js"></script>
+<script src="../../cekirdek/js/ses/motor.js"></script>
+<script src="../../cekirdek/js/ses/enstrumanlar.js"></script>
+<script src="../../cekirdek/js/ses/zaman.js"></script>
+<script src="../../cekirdek/js/kuram/perde.js"></script>
+<script src="../../cekirdek/js/kuram/ritim.js"></script>
+<script src="../../cekirdek/js/porte/glifler.js"></script>
+<script src="../../cekirdek/js/porte/porte.js"></script>
+<script src="../../cekirdek/js/porte/ritim-porte.js"></script>
 <script src="../../cekirdek/js/arayuz/kabuk.js"></script>
-<script src="../../cekirdek/js/arayuz/modul-sayfasi.js"></script>
+<script src="../../cekirdek/js/arayuz/enstruman-secici.js"></script>
+<script src="../../cekirdek/js/arayuz/klavye.js"></script>
+<script src="../../cekirdek/js/arayuz/modul-kabugu.js"></script>
+<script src="../../cekirdek/js/arayuz/vurus-alani.js"></script>
+<script src="../../cekirdek/js/arayuz/ritim-yazici.js"></script>
+<script src="../../cekirdek/js/arayuz/soru-alani.js"></script>
+<script src="../../cekirdek/js/arayuz/test-akisi.js"></script>
+<script src="../../cekirdek/js/arayuz/ogren-akisi.js"></script>
+<script src="../../cekirdek/js/sorular/ritmik.js"></script>
+<script src="ritim-tekrari.js"></script>
 </body>
 </html>

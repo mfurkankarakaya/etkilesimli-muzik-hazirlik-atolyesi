@@ -21,6 +21,13 @@
 4. Anahtar tablosu: `bot` = alt çizginin diyatonik sesi, `ref` = anahtarın belirlediği çizgi (eski projedeki `CLEFS` yapısı). Do anahtarı varsayılan Alto.
 5. Yatay telefonda porte yüksekliği `min(46vh, …)` ile sınırlanır; sayfa kaydırması olmadan sığar.
 
+6. Dokunmada nota, parmak kalkınca eklenir; porteden sayfa kaydırmak nota eklemez.
+
+## Kuram
+1. Aralık, akor ve dizi adı hiçbir yerde yalnız yarım sese göre verilmez; her zaman harf farkı + yarım ses birlikte (`M.Aralik.adlandir`).
+2. Kulakla ayırt edilemeyen iki seçenek (artık 4’lü / eksik 5’li, artık akorun ve eksik yedilinin çevrimleri) aynı işitme sorusunda yan yana sorulmaz.
+3. Kiriş vuruşu aşmaz; çeldirici ritimler doğru ritimle aynı uzunlukta ve kulakça farklı olmalıdır.
+
 ## Tipografi ve içerik
 1. Başlıklarda Title Case (ve, ile, veya, mi/mı/mu/mü küçük); açıklamalar normal cümle düzeninde.
 2. HTML'de TAM BÜYÜK HARF yazılmaz; büyük harf yalnızca CSS (`text-transform`, `lang="tr"`) ile.
@@ -29,7 +36,7 @@
 
 ## Erişilebilirlik ve mobil
 1. Dokunma hedefi ≥44px; klavyeyle erişilebilir; odak halkası görünür.
-2. `prefers-reduced-motion` desteklenir; otomatik hareketin duraklat düğmesi olur.
+2. `prefers-reduced-motion` desteklenir. Sayfa ve şeritler kendiliğinden kaymaz: `scrollIntoView`, `scroll-behavior: smooth` ve kendiliğinden ilerleyen şerit kullanılmaz; kodla odak verilirken `focus({ preventScroll: true })` yazılır.
 3. `100dvh`, `env(safe-area-inset-*)` kullanılır; `backdrop-filter: blur` kullanılmaz (Pardus/telefon performansı).
 4. Beyaz yazılı düğmelerde en az 4.5:1 kontrast; kategori renkli düğmelerde `--kat-yazi` kullanılır.
 

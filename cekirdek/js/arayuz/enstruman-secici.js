@@ -39,7 +39,7 @@
           var k = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
           if (!k) return;
           e.preventDefault();
-          var h = dugmeler[(i + k + dugmeler.length) % dugmeler.length]; h.focus(); h.click();
+          var h = dugmeler[(i + k + dugmeler.length) % dugmeler.length]; h.focus({ preventScroll: true }); h.click();
         });
       });
       document.addEventListener('mha:tini', guncelle);

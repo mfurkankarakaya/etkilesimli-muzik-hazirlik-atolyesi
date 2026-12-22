@@ -1,4 +1,5 @@
-/* Modül kabuğu: Keşfet / Öğren / Test sekmeleri (erişilebilir sekme deseni), ilk açılışta tembel kurulum. */
+/* Modül kabuğu: Keşfet / Öğren / Test sekmeleri (erişilebilir sekme deseni), ilk açılışta tembel kurulum.
+   Sayfa hiçbir zaman kendiliğinden kaydırılmaz; kaydırma yalnızca kullanıcınındır. */
 (function (M) {
   'use strict';
   M.ModulKabugu = {
@@ -10,14 +11,7 @@
       yonerge.className = 'yonerge'; yonerge.id = 'm-yonerge'; yonerge.setAttribute('aria-live', 'polite');
       ust.parentNode.insertBefore(yonerge, ust.nextSibling);
       function yaz(ad) { yonerge.textContent = typeof yon[ad] === 'function' ? yon[ad]() : (yon[ad] || ''); }
-      /* Masaüstünde modüle girişte ve sekme geçişinde çalışma alanının başına yumuşak iner; sonra kullanıcıya karışmaz. */
-      function calismaya(ilk) {
-        if (window.innerWidth < 761 || window.innerHeight < 521) return;
-        var azalt = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var git = function () { ust.scrollIntoView({ behavior: azalt ? 'auto' : 'smooth', block: 'start' }); };
-        if (ilk) setTimeout(git, 80); else git();
-      }
-      function git(ad, odakla, ilk) {
+      function git(ad, odakla) {
         if (!tanimlar[ad]) ad = 'kesfet';
         M.Ses.durdur();
         sekmeler.forEach(function (s) {
@@ -27,21 +21,20 @@
         var panel = document.getElementById('p-' + ad);
         if (!kurulan[ad]) { kurulan[ad] = true; tanimlar[ad](panel); }
         etkin = ad; yaz(ad);
-        if (ilk !== undefined) calismaya(ilk);
         try { history.replaceState(null, '', '#' + ad); } catch (e) { /* file:// kısıtı olabilir */ }
-        if (odakla) document.getElementById('t-' + ad).focus();
+        if (odakla) document.getElementById('t-' + ad).focus({ preventScroll: true });
         document.dispatchEvent(new CustomEvent('mha:sekme', { detail: { sekme: ad } }));
       }
       sekmeler.forEach(function (s, i) {
-        s.addEventListener('click', function () { git(s.dataset.sekme, false, false); });
+        s.addEventListener('click', function () { git(s.dataset.sekme); });
         s.addEventListener('keydown', function (e) {
           var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
           if (e.key === 'Home') k = -i; if (e.key === 'End') k = sekmeler.length - 1 - i;
           if (!k) return;
-          e.preventDefault(); git(sekmeler[(i + k + sekmeler.length) % sekmeler.length].dataset.sekme, true, false);
+          e.preventDefault(); git(sekmeler[(i + k + sekmeler.length) % sekmeler.length].dataset.sekme, true);
         });
       });
-      git((location.hash || '').replace('#', '') || 'kesfet', false, true);
+      git((location.hash || '').replace('#', '') || 'kesfet');
       return { git: git, yonerge: function (t) { yonerge.textContent = t; }, get etkin() { return etkin; } };
     }
   };

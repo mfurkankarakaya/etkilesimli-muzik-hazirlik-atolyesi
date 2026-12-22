@@ -260,7 +260,6 @@
       M.$('#q-ileri', panel).addEventListener('click', sonraki);
       M.$('#q-dinle', panel).addEventListener('click', function () { if (durum.soru) cal(durum.soru.midi, { sure: 1.1 }); });
       soru();
-      if (window.innerHeight < 520) M.$('.test-ust', panel).scrollIntoView({ block: 'start' });
     }
 
     function soru() {
@@ -296,7 +295,7 @@
         gb.className = 'geri-bildirim yanlis';
         gb.textContent = 'Doğrusu ' + dogruAdMetin + '. Anahtarın çizgisinden sayın: ' + z + (s.acc && ayar.seviye === 2 ? ' (' + (s.acc > 0 ? 'diyez' : 'bemol') + ' işaretine dikkat)' : '') + '.';
         porte.guncelle({ vurgu: { pos: P.ANAHTAR[ayar.anahtar].ref, renk: 'rgba(91,91,214,.35)' } });
-        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus();
+        M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
     }
 
@@ -313,6 +312,7 @@
       var d = durum.dogru, ort = (durum.sure / SORU).toFixed(1), yildiz = d >= 9 ? 3 : d >= 7 ? 2 : d >= 5 ? 1 : 0;
       var eski = M.depo.oku('porte-en-iyi-' + ayar.seviye, 0), yeniRekor = d > eski;
       if (yeniRekor) M.depo.yaz('porte-en-iyi-' + ayar.seviye, d);
+      M.Istatistik.yaz('porte-anahtar', d, SORU);
       durum = null;
       if (porte) { porte.yokEt(); porte = null; }
       panel.innerHTML =

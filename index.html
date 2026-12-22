@@ -30,12 +30,12 @@
   <section class="serit" data-serit aria-labelledby="serit-baslik">
     <div class="kap serit-bas">
       <h2 id="serit-baslik">Modül şeridi</h2>
-      <button type="button" class="serit-duraklat" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
-        <span>Kaydırmayı durdur</span>
-      </button>
+      <div class="serit-oklar">
+        <button type="button" class="serit-ok" data-y="-1" aria-label="Önceki modüller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="serit-ok" data-y="1" aria-label="Sonraki modüller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-    <div class="serit-pencere"><div class="serit-ray"></div></div>
+    <div class="serit-pencere" tabindex="0" role="group" aria-label="Tüm modüller"><div class="serit-ray"></div></div>
   </section>
 </div>
 

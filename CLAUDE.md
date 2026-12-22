@@ -8,7 +8,10 @@ Ayrıntılı geliştirme kuralları için **KURALLAR.md** dosyasını oku.
 - Düz `<script>` dosyaları, tek global ad alanı: `window.MHA`. ES modülü, `import`, `fetch` ve harici `.json` kullanılmaz (Pardus `file://` + GitHub Pages uyumu).
 - `cekirdek/css`: `tokens.css` → `temel.css` → `bilesenler.css` sırasıyla yüklenir.
 - `cekirdek/veri/moduller.js`: tüm kategori ve modüllerin tek kaydı. Şerit, kategori sayfaları ve sınav buradan beslenir.
-- `cekirdek/js/`: `util.js` (önce yüklenir), `arayuz/` (kabuk, kart, şerit, kategori), `ses/`, `kuram/`, `porte/`.
+- `cekirdek/js/`: `util.js` (önce yüklenir), `arayuz/` (kabuk, kart, şerit, kategori, test ve öğren akışı, vuruş alanı, sınav motoru), `ses/`, `kuram/`, `porte/`, `sorular/`.
+- 08 ve sonrası modüller ortak akışları kullanır: `M.OgrenAkisi` (adımlar), `M.TestAkisi` (test), `M.Soru[id] = { uret, goster }` (`sorular/melodik.js`, `sorular/ritmik.js`). Aynı soru kaydını Sınav Simülasyonu da kullanır.
+- Ritim: `kuram/ritim.js` (süre, ölçü, kiriş, üretim, vuruş puanı), `porte/ritim-porte.js` (süreli porte ve ritim çizgisi), `ses/zaman.js` (metronom, vurmalı, zamanlama).
+- Sınav profilleri `cekirdek/veri/profiller.js` içinde, kaynaklarıyla birlikte tutulur.
 - Sayfa yolları: kök `index.html`, `kategoriler/*.html` (kök `../`), `moduller/<kat>/<id>.html` (kök `../../`). Her sayfa `<body data-kok="…">` ile kök yolunu bildirir.
 - Üst ve alt bilgi `kabuk.js` ile tek kaynaktan eklenir; sayfalarda elle yazılmaz.
 
@@ -30,3 +33,4 @@ Koyu mürekkep vitrin (`--ink`), fildişi çalışma yüzeyi (`--paper`). Katego
 1. `moduller.js` içine kayıt ekle (sıra `no`, `kat`, `mini`, açıklama alanları).
 2. `moduller/<kat>/<id>.html` oluştur (henüz yazılmamış modüller iskelet sayfasıdır; gerçek modül `porte-anahtar.html/.js` gibi kendi betiğini yükler, `modul-sayfasi.js` yerine `ModulKabugu` + `Porte` kullanır).
 3. Kartlar, şerit ve sayaçlar kayıttan otomatik güncellenir.
+4. `node testler/teori-testi.js` çalıştır: aralık, akor, dizi, ritim ve soru üreticileri harf + yarım ses katmanında denetlenir; hata varsa modül bitmemiştir.

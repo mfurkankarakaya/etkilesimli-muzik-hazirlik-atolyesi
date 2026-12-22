@@ -91,6 +91,6 @@
       '<span class="fc-ust"><span class="fc-no">' + no + '</span><span class="fc-seviye">' + m.seviye + '</span></span>' +
       '<span class="fc-mini">' + M.mini(m.mini) + '</span>' +
       '<span class="fc-ad">' + m.ad + '</span>' +
-      '<span class="fc-modlar"><i>Keşfet</i><i>Öğren</i><i>Test</i></span>' + OK + '</a>';
+      '<span class="fc-modlar">' + (m.kat === 'sinav' ? '<i>Çöz</i><i>Puanla</i><i>İncele</i>' : '<i>Keşfet</i><i>Öğren</i><i>Test</i>') + '</span>' + OK + '</a>';
   };
 })(window.MHA);

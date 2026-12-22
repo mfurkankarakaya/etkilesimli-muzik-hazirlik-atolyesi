@@ -127,6 +127,8 @@
 
   function al(id) { return LISTE.filter(function (e) { return e.id === id; })[0] || null; }
 
+  function kaydir(l, k, e) { return l.every(function (m) { return m + k >= e.alt && m + k <= e.ust; }) ? l.map(function (m) { return m + k; }) : E.uyarla(l, e); }
+
   var E = {
     liste: LISTE,
     al: al,
@@ -163,11 +165,12 @@
       }
       return midiler.map(function (m) { return m + 12 * en; });
     },
-    /* Tek ses ya da ses grubu çalar. secenek: { aralik (sn), sure (sn), es (aynı anda), siddet, enstruman } */
+    /* Tek ses ya da ses grubu çalar. secenek: { aralik (sn), sure (sn), es (aynı anda), siddet, enstruman, gibi }
+       gibi: [midi…] → oktav kaydırması bu sesler çalınırken yapılanla aynı olur (soruyla cevap aynı oktavda duyulsun). */
     cal: function (midiler, secenek) {
       var o = secenek || {};
       if (typeof midiler === 'number') midiler = [midiler];
-      var e = o.enstruman || E.etkin, ms = E.uyarla(midiler, e), vel = o.siddet == null ? 0.8 : o.siddet;
+      var e = o.enstruman || E.etkin, ms = o.gibi ? kaydir(midiler, E.uyarla(o.gibi, e)[0] - o.gibi[0], e) : E.uyarla(midiler, e), vel = o.siddet == null ? 0.8 : o.siddet;
       var aralik = o.aralik == null ? 0.6 : o.aralik, sure = o.sure == null ? (o.es ? 1.6 : 0.9) : o.sure;
       Ses.oturumAc();
       var cikis = Ses.cikis(), t0 = Ses.simdi + 0.06;

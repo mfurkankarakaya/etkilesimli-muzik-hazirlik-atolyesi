@@ -16,6 +16,7 @@
 
   /* Varsayılan kategori (sayfa/kart üzerinde .k-* ya da body[data-kat] ile değişir) */
   --kat:var(--melodik); --kat-a:var(--melodik-a); --kat-yazi:#fff; --kat-isik:rgba(91,91,214,.45);
+  --kat-koyu:#5B5BD6; --kat-zemin:#EEEEFB;   /* açık zeminde okunur kategori yazısı (≥4.5:1) ve yumuşak dolgu */
 
   /* Yazı tipleri: dış bağımlılık yok */
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","DejaVu Serif",Georgia,serif;
@@ -34,6 +35,6 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 
-.k-melodik,body[data-kat="melodik"]{--kat:var(--melodik);--kat-a:var(--melodik-a);--kat-yazi:#fff;--kat-isik:rgba(91,91,214,.45)}
-.k-ritmik,body[data-kat="ritmik"]{--kat:var(--ritmik);--kat-a:var(--ritmik-a);--kat-yazi:#1C1208;--kat-isik:rgba(232,131,58,.4)}
-.k-sinav,body[data-kat="sinav"]{--kat:var(--sinav);--kat-a:var(--sinav-a);--kat-yazi:#04271F;--kat-isik:rgba(18,165,138,.4)}
+.k-melodik,body[data-kat="melodik"]{--kat:var(--melodik);--kat-a:var(--melodik-a);--kat-yazi:#fff;--kat-isik:rgba(91,91,214,.45);--kat-koyu:#5B5BD6;--kat-zemin:#EEEEFB}
+.k-ritmik,body[data-kat="ritmik"]{--kat:var(--ritmik);--kat-a:var(--ritmik-a);--kat-yazi:#1C1208;--kat-isik:rgba(232,131,58,.4);--kat-koyu:#9A4A0B;--kat-zemin:#FDF0E4}
+.k-sinav,body[data-kat="sinav"]{--kat:var(--sinav);--kat-a:var(--sinav-a);--kat-yazi:#04271F;--kat-isik:rgba(18,165,138,.4);--kat-koyu:#0B6B5A;--kat-zemin:#E3F6F1}
