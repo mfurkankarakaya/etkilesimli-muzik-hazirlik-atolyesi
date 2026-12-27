@@ -37,7 +37,7 @@
           '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
           c.seviyeler.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
           (c.ekAyar ? c.ekAyar(ayar) : '') + '</div></div>' +
-          '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + c.seviyeler[ayar.seviye].ad + ' seviye' + (en != null ? ' · En iyi sonucunuz: <b>' + M.puanYaz(en) + ' / ' + SORU + '</b>' : '') + '</p>' +
+          '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + c.seviyeler[ayar.seviye].ad + ' seviye' + (en != null ? ' · En iyi sonucun: <b>' + M.puanYaz(en) + ' / ' + SORU + '</b>' : '') + '</p>' +
           '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
         M.$$('[data-s]', panel).forEach(function (b) { b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz(c.on + '-test-seviye', ayar.seviye); kurulum(); }); });
         if (c.anahtar) M.AnahtarSecici.kur(M.$('#t-anahtar', panel), { baslangic: ayar.anahtar, degisti: function (id) { ayar.anahtar = id; M.depo.yaz('anahtar', id); } });
@@ -93,7 +93,7 @@
         var ks = Object.keys(alt);
         panel.innerHTML = '<div class="sonuc"><p class="adim-sayac">' + c.seviyeler[ayar.seviye].ad + ' seviye' + (c.anahtar ? ' · ' + M.kacis(M.Perde.ANAHTAR[ayar.anahtar].ad) : '') + '</p>' +
           '<div class="buyuk">' + M.puanYaz(d) + ' / ' + SORU + '</div>' + M.yildizHtml(y) +
-          '<p>Soru başına ortalama ' + ort + ' sn' + (tk ? ' · ' + tk + ' kez tekrar dinlendi' : '') + '.' + (rekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + M.puanYaz(eski) + ' / ' + SORU + '.' : '')) + '</p>' +
+          '<p>Soru başına ortalama ' + ort + ' sn' + (tk ? ' · ' + tk + ' kez tekrar dinlendi' : '') + '.' + (rekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + M.puanYaz(eski) + ' / ' + SORU + '.' : '')) + '</p>' +
           '<p class="sonuc-not">' + c.mesaj[y === 3 ? 0 : y >= 1 ? 1 : 2] + '</p>' +
           (ks.length > 1 ? '<div class="alt-cubuklar">' + ks.map(function (k) { return M.altCubuk(k, alt[k][0] / alt[k][1], M.puanYaz(alt[k][0]) + ' / ' + alt[k][1]); }).join('') + '</div>' : '') +
           '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
