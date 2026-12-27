@@ -22,17 +22,17 @@
   var INT = [
     { s: 0, n: 0, ad: 'Tam 1’li', kisa: 'Tam 1’li', ipucu: 'Aynı ses iki kez: aralarında hiç uzaklık yok.' },
     { s: 1, n: 1, ad: 'Küçük 2’li', kisa: 'Küçük 2’li', ipucu: 'Köpekbalığı (Jaws) temasının iki sesi: Mi–Fa', ezgi: [0, 1, 0, 1, 0, 1], tempo: 0.34, ezgiAd: 'Jaws (Köpekbalığı)', ipucuAsagi: 'Für Elise’in ilk iki sesi: Mi–Re♯' },
-    { s: 2, n: 1, ad: 'Büyük 2’li', kisa: 'Büyük 2’li', ipucu: 'Frère Jacques’in ilk iki sesi: Do–Re', ezgi: [0, 2, 4, 0, 0, 2], ezgiAd: 'Frère Jacques', ipucuAsagi: 'Mary Had a Little Lamb: Mi–Re' },
-    { s: 3, n: 2, ad: 'Küçük 3’lü', kisa: 'Küçük 3’lü', ipucu: 'Greensleeves’in ilk iki sesi: La–Do', ezgi: [0, 3, 5, 7, 8, 7], ezgiAd: 'Greensleeves' },
-    { s: 4, n: 2, ad: 'Büyük 3’lü', kisa: 'Büyük 3’lü', ipucu: 'When the Saints Go Marching In: Do–Mi', ezgi: [0, 4, 5, 7, 0, 4], ezgiAd: 'When the Saints Go Marching In' },
-    { s: 5, n: 3, ad: 'Tam 4’lü', kisa: 'Tam 4’lü', ipucu: 'Düğün marşı “Here Comes the Bride”: Do–Fa', ezgi: [0, 5, 5, 5, 7, 5], ezgiAd: 'Here Comes the Bride' },
-    { s: 6, n: 3, ad: 'Artık 4’lü / Eksik 5’li', kisa: 'Artık 4’lü', alt: 'Eksik 5’li', ipucu: '“Maria” (West Side Story): Ma–ri–a = Do–Fa♯–Sol (6 yarım ses, tam ortada)', ezgi: [0, 6, 7, 0, 6, 7], ezgiAd: 'Maria' },
-    { s: 7, n: 4, ad: 'Tam 5’li', kisa: 'Tam 5’li', ipucu: 'Twinkle, Twinkle, Little Star’ın ilk iki farklı sesi: Do–Sol', ezgi: [0, 0, 7, 7, 9, 9], ezgiAd: 'Twinkle, Twinkle' },
-    { s: 8, n: 5, ad: 'Küçük 6’lı', kisa: 'Küçük 6’lı', ipucu: 'Tam 5’liden bir yarım ses geniş; özlem dolu, hüzünlü duyulur.' },
-    { s: 9, n: 5, ad: 'Büyük 6’lı', kisa: 'Büyük 6’lı', ipucu: 'My Bonnie Lies Over the Ocean: Do–La' },
-    { s: 10, n: 6, ad: 'Küçük 7’li', kisa: 'Küçük 7’li', ipucu: 'Oktavdan 2 yarım ses eksik; West Side Story’den “Somewhere”.' },
-    { s: 11, n: 6, ad: 'Büyük 7’li', kisa: 'Büyük 7’li', ipucu: 'Oktavdan yalnızca 1 yarım ses eksik: Do–Si, neredeyse oktav.' },
-    { s: 12, n: 7, ad: 'Tam 8’li', kisa: 'Tam 8’li', ipucu: 'Somewhere Over the Rainbow’un ilk iki sesi: Do–Do’', ezgi: [0, 12, 11, 7, 9, 11], ezgiAd: 'Somewhere Over the Rainbow' }
+    { s: 2, n: 1, ad: 'Büyük 2’li', kisa: 'Büyük 2’li', ipucu: '“Mutlu yıllar sana”: “mut–lu yıl” derken Sol–Sol–La', ezgi: [0, 0, 2, 0, 5, 4], ezgiAd: 'Mutlu Yıllar Sana', ipucuAsagi: 'Neşeye Övgü’nün inişi: Sol–Fa' },
+    { s: 3, n: 2, ad: 'Küçük 3’lü', kisa: 'Küçük 3’lü', ipucu: 'Minör akorun ilk iki sesi: La–Do. “Greensleeves” ezgisi böyle başlar', ezgi: [0, 3, 5, 7, 8, 7], ezgiAd: 'Greensleeves' },
+    { s: 4, n: 2, ad: 'Büyük 3’lü', kisa: 'Büyük 3’lü', ipucu: 'Majör akorun ilk iki sesi: Do–Mi. İnerken Beethoven’ın 5. Senfoni’sinin girişi: Sol–Mi♭', ezgi: [0, 4, 5, 7, 0, 4], ezgiAd: 'When the Saints Go Marching In' },
+    { s: 5, n: 3, ad: 'Tam 4’lü', kisa: 'Tam 4’lü', ipucu: 'Gelin marşının başı: Do–Fa. “Mutlu yıllar sana”da “-lar sa-” derken de duyulur', ezgi: [0, 5, 5, 5, 7, 5], ezgiAd: 'Gelin Marşı' },
+    { s: 6, n: 3, ad: 'Artık 4’lü / Eksik 5’li', kisa: 'Artık 4’lü', alt: 'Eksik 5’li', ipucu: 'Simpsonlar dizisinin müziği: Do–Fa♯–Sol. Üçüncü ses gelince gerginlik çözülür', ezgi: [0, 6, 7, 0, 6, 7], ezgiAd: 'Simpsonlar' },
+    { s: 7, n: 4, ad: 'Tam 5’li', kisa: 'Tam 5’li', ipucu: '“Daha Dün Annemizin”: “da–ha dün an–” derken Do–Do–Sol–Sol', ezgi: [0, 0, 7, 7, 9, 9], ezgiAd: 'Daha Dün Annemizin' },
+    { s: 8, n: 5, ad: 'Küçük 6’lı', kisa: 'Küçük 6’lı', ipucu: 'Tam 5’liden bir yarım ses geniş; önce Do–Sol’ü söyle, sonra bir yarım ses çık.' },
+    { s: 9, n: 5, ad: 'Büyük 6’lı', kisa: 'Büyük 6’lı', ipucu: '“Jingle Bells” şarkısının sözlü bölümü böyle sıçrar: Sol–Mi', ezgi: [0, 9, 7, 5, 0], ezgiAd: 'Jingle Bells' },
+    { s: 10, n: 6, ad: 'Küçük 7’li', kisa: 'Küçük 7’li', ipucu: 'Oktavdan 2 yarım ses eksik: içinden oktavı söyle, bir tam ses geri gel.' },
+    { s: 11, n: 6, ad: 'Büyük 7’li', kisa: 'Büyük 7’li', ipucu: 'Oktavdan yalnızca 1 yarım ses eksik: Si, üstündeki Do’ya çekilir.' },
+    { s: 12, n: 7, ad: 'Tam 8’li', kisa: 'Tam 8’li', ipucu: '“Mutlu yıllar sana”nın üçüncü dizesi: “mut–lu yıl–” derken Sol–Sol–Sol’', ezgi: [0, 0, 12, 9, 5, 4, 2], ezgiAd: 'Mutlu Yıllar Sana, üçüncü dize' }
   ];
   function adS(s) { return s >= 0 && s <= 12 ? INT[s] : null; }
   function adlandir(s) { s = Math.abs(s); return s <= 12 ? INT[s].ad : 'Oktavdan geniş aralık'; }
@@ -71,7 +71,7 @@
       '<div class="ust-alan"><div class="adim-baslik"><h2>İki sesi dinle, aralığı bul</h2><span class="adim-sayac">Keşfet</span></div>' +
       '<div class="yazi-alan"><div class="anlat"><p>Klavyeden ya da portedeki çizgi ve aralıklardan <strong>iki ses</strong> seç; ya da aşağıdan hazır bir aralık seç. Aralığın <strong>adı</strong>, <strong>yarım ses</strong> sayısı ve iki notanın yeri kartın altında yazar.</p></div></div></div>' +
       '<div class="govde-alan"><div class="tahta">' +
-        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Ok tuşlarıyla ses seçin, Enter ile dinleyin."></div>' +
+        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Ok tuşlarıyla ses seç, Enter ile dinle."></div>' +
         '<div class="tahta-bilgi" aria-live="polite"><div class="bilgi-sol"><div class="aralik-ad nota-oku--bos" id="k-ad">Önce bir ses seç</div><div class="zincir" id="k-zincir"></div></div>' +
         '<span class="bilgi-dugmeler"><span class="secici secici--mini" role="radiogroup" aria-label="Yön"><button type="button" class="cip-dugme" role="radio" data-y="1" aria-checked="true">↑ Çıkıcı</button><button type="button" class="cip-dugme" role="radio" data-y="-1" aria-checked="false">↓ İnici</button></span>' +
         '<span class="secici secici--mini" role="radiogroup" aria-label="Çalma biçimi"><button type="button" class="cip-dugme" role="radio" data-m="1" aria-checked="' + melodik + '">Melodik</button><button type="button" class="cip-dugme" role="radio" data-m="0" aria-checked="' + !melodik + '">Armonik</button></span></span></div>' +
@@ -149,8 +149,8 @@
     var adim = 0, canli = [], DO4 = 60;
     var ADIMLAR = [
       { baslik: 'Aralık: iki ses arasındaki uzaklık', govde: adimNedir },
-      { baslik: 'Tam aralıklar: 1’li, 4’lü, 5’li, 8’li', govde: function (g) { listeAdimi(g, [0, 5, 7, 12], '<p>Tam aralıklar çok <strong>duru ve sağlam</strong> duyulur. Her birini tanıdık bir ezginin başına bağlarsan kolay hatırlarsın. Düğmelere bas, ezgiyi hatırla.</p>'); } },
-      { baslik: 'Büyük ve küçük: 2’li ve 3’lü', govde: function (g) { listeAdimi(g, [1, 2, 3, 4], '<p>İkililer ve üçlüler iki boydur: <strong>büyük</strong> aralık, küçüğünden <strong>bir yarım ses</strong> daha geniştir. Küçükler daha hüzünlü, büyükler daha parlak duyulur.</p>'); } },
+      { baslik: 'Tam aralıklar: 1’li, 4’lü, 5’li, 8’li', govde: function (g) { listeAdimi(g, [0, 5, 7, 12], '<p>Tam aralıklar <strong>duru ve sağlam</strong> duyulur, çünkü iki sesin titreşimleri birbirine kolay oturur. Her birini bildiğin bir ezgiye bağla; düğmeye bas, ezgiyi içinden söyle.</p>'); } },
+      { baslik: 'Büyük ve küçük: 2’li ve 3’lü', govde: function (g) { listeAdimi(g, [1, 2, 3, 4], '<p>İkililer ve üçlüler iki boydur: <strong>büyük</strong> aralık, küçüğünden <strong>bir yarım ses</strong> daha geniştir. Üçlüde farkı <strong>renginden</strong> tanırsın: küçüğü koyu, büyüğü parlaktır. İkilide renge değil genişliğe bak: Küçük 2’li dar, Büyük 2’li rahat bir adımdır.</p>'); } },
       { baslik: '6’lı ve 7’liler, bir de Artık 4’lü', govde: function (g) { listeAdimi(g, [8, 9, 10, 11, 6], '<p>6’lı ve 7’liler geniştir; 7’lileri <strong>oktavdan geri sayarak</strong> bul. Ortada <strong>Artık 4’lü</strong> (Tritonos, 6 yarım ses) var: tam oktavın yarısı.</p>'); } },
       { baslik: 'Çıkıcı mı, inici mi?', govde: adimYon }
     ];
@@ -194,11 +194,11 @@
       return t;
     }
     function adimNedir(g) {
-      metin('<p>Aralık, iki sesin arasındaki <strong>uzaklıktır</strong>. Adını sayarak buluruz: ilk nota <strong>1</strong>, sonraki her çizgi ya da aralık bir sayı. <strong>Do–Mi</strong> üç basamaktır: <strong>3’lü</strong>. Sırayla (melodik) ve birlikte (armonik) dinle.</p>');
+      metin('<p>Buradaki <strong>aralık</strong>, portedeki boşluk değil, iki sesin <strong>uzaklığıdır</strong>. Sayarak bulunur: Do <strong>1</strong>, Re 2, Mi 3; demek ki Do–Mi bir <strong>3’lüdür</strong>. En sık yanlış, saymaya ilk notadan değil ikinciden başlamaktır.</p>');
       var t = alan(g, { altyazi: 'Do (1) – Re (2) – Mi (3) = <strong>3’lü</strong>', aciklama: 'Do ile Mi arasındaki aralık' });
       t.cift(DO4, DO4 + 4, notaNesnesi(ikinci('sol', DO4, 4, 2, 1), '#5B5BD6'));
-      dugme(t.dugmeler, '▶ Sırayla', function () { aralikCal(DO4, DO4 + 4, true); });
-      dugme(t.dugmeler, '▶ Birlikte', function () { aralikCal(DO4, DO4 + 4, false); });
+      dugme(t.dugmeler, '▶ Sırayla (melodik)', function () { aralikCal(DO4, DO4 + 4, true); });
+      dugme(t.dugmeler, '▶ Birlikte (armonik)', function () { aralikCal(DO4, DO4 + 4, false); });
     }
     /* Düğmelerle aralık tanıtımı: kök her zaman orta Do */
     function listeAdimi(g, liste, html) {
@@ -329,7 +329,7 @@
         (ayar.seviye === 2 ? '<div class="arac-grup"><span class="arac-et">Çalma</span><div class="secici" role="radiogroup" aria-label="Çalma biçimi">' +
           [['melodik', 'Melodik'], ['armonik', 'Armonik'], ['karisik', 'Karışık']].map(function (m) { return '<button type="button" class="cip-dugme" role="radio" data-mod="' + m[0] + '" aria-checked="' + (m[0] === ayar.mod) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' : '') +
         '</div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('aralik-test-seviye', ayar.seviye); kurulum(); });
@@ -403,7 +403,7 @@
       } else {
         bs.classList.add('yanlis'); dogruB.classList.add('dogru');
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = 'Duyduğun aralık ' + q.I.ad + ' idi (' + q.s + ' yarım ses); sen ' + adS(s).ad + ' dedin. İki notaya bak, ikisini de dinle.';
+        gb.textContent = 'Duyduğun aralık ' + q.I.ad + ' idi (' + q.s + ' yarım ses); sen ' + adS(s).ad + ' dedin. Duyduğun ' + Math.abs(q.s - s) + ' yarım ses daha ' + (q.s > s ? 'geniş' : 'dar') + '; ikisini de dinle.';
         M.$('#q-sen', panel).hidden = false;
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
@@ -430,8 +430,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Aralıkları kulağınızla ayırıyorsunuz.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Zorlandığınız aralıkların ezgi ipuçlarını Öğren sekmesinde tekrar dinleyin.' : 'Öğren sekmesindeki ezgi ipuçlarıyla tekrar çalışın.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Aralıkları kulağınla ayırıyorsun.' : yildiz >= 1 ? 'İyi gidiyorsun. Zorlandığın aralıkların ezgi ipuçlarını Öğren sekmesinde tekrar dinle.' : 'Öğren sekmesindeki ezgi ipuçlarıyla tekrar çalış.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

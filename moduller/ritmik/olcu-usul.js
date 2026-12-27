@@ -32,36 +32,38 @@
     document.addEventListener('mha:sekme', function (e) { if (e.detail.sekme !== 'kesfet') M.Ses.durdur(); });
     yaz();
   }
+  /* adımın altına kısa bir “neden / dikkat” notu ekler */
+  function notlu(govde, not) { return function (g, t) { govde(g, t); t.blok('<p class="ipucu">' + not + '</p>'); }; }
   function ogren(panel) {
     M.OgrenAkisi.kur(panel, { adimlar: [
-      { baslik: 'Kuvvetli ve zayıf zaman', metin: '<p>Vuruşların hepsi aynı güçte değildir. Düzenli aralıkla gelen <strong>kuvvetli zaman</strong>, vuruşları gruplara ayırır; bu gruplara <strong>ölçü</strong> denir.</p>', govde: function (g, t) {
+      { baslik: 'Kuvvetli ve zayıf zaman', metin: '<p>Vuruşların hepsi aynı güçte değildir. Düzenli aralıkla gelen <strong>kuvvetli zaman</strong>, vuruşları gruplara ayırır; bu gruplara <strong>ölçü</strong> denir.</p>', govde: notlu(function (g, t) {
         var T = t.tahta(), p = t.ritim(T.kap, { olculer: [dortluk('2/4'), dortluk('2/4')], olcu: '2/4' });
         T.dugme('▶ Vurgusuz', function () { var o = []; for (var i = 0; i < 8; i++) o.push({ t: i * .6, tini: 'klik' }); Z.cal(o); T.yaz('Hepsi aynı: gruplar belli değil.'); }, true);
         T.dugme('▶ 2’li vurgu', function () { p.guncelle({ olculer: [dortluk('2/4'), dortluk('2/4')], olcu: '2/4' }); T.yaz('Kuvvetli – zayıf: ikişer ikişer.'); cal('2/4', 4, 100, 'vurgu', p); }, true);
         T.dugme('▶ 3’lü vurgu', function () { p.guncelle({ olculer: [dortluk('3/4'), dortluk('3/4')], olcu: '3/4' }); T.yaz('Kuvvetli – zayıf – zayıf: üçer üçer.'); cal('3/4', 4, 100, 'vurgu', p); }, true); T.yaz('Üçünü sırayla dinle.');
-      } },
-      { baslik: 'Ölçü sayısı ne anlatır?', metin: '<p><strong>Üstteki sayı</strong> bir ölçüde kaç birim olduğunu, <strong>alttaki sayı</strong> birimin hangi nota olduğunu gösterir: 4 = dörtlük, 8 = sekizlik. Ölçüler dikey <strong>ölçü çizgisiyle</strong> ayrılır.</p>', govde: function (g, t) {
+      }, 'Yürürken de bunu yaparsın: “sol, sağ” derken bir ayağın daha ağır basar. Kuvvetli zaman bir nota değil bir <strong>yerdir</strong>; orada sus bile olsa ölçünün başı odur.') },
+      { baslik: 'Ölçü sayısı ne anlatır?', metin: '<p><strong>Üstteki sayı</strong> bir ölçüde kaç birim olduğunu, <strong>alttaki sayı</strong> birimin hangi nota olduğunu gösterir: 4 = dörtlük, 8 = sekizlik. Ölçüler dikey <strong>ölçü çizgisiyle</strong> ayrılır.</p>', govde: notlu(function (g, t) {
         var T = t.tahta(), p = t.ritim(T.kap, { olculer: [], olcu: '3/4', sayim: true });
         IDS.forEach(function (id) { T.dugme(id, function () { var r = { '2/4': ['4 8 8', '2'], '3/4': ['4 4 8 8', '2 4'], '4/4': ['4 4 8 8 4', '2 4 4'] }[id].map(R.oku); p.guncelle({ olculer: r, olcu: id, renk: null }); T.yaz('Her ölçünün toplamı ' + R.OLCU[id].ust + ' dörtlük.'); Z.ritimCal(r, { olcu: id, bpm: 92, midi: 67, metronom: true, porte: p }); }, true); });
         p.guncelle({ olculer: ['4 4 8 8', '2 4'].map(R.oku) }); T.yaz('Bir ölçü seç; içindeki değerleri topla.');
-      } },
+      }, '<strong>Bu bir kesir değildir.</strong> 3/4’lük ölçü 4/4’ün eksiği sayılmaz, kendi başına tamdır. 2/4 de sadeleşip 1/2 olmaz.') },
       { baslik: '2/4 ile 4/4’ü ayır', metin: '<p>4/4’lük ölçüde <strong>3. vuruş yarı kuvvetlidir</strong>: birincisi kadar güçlü değil, ama ikinci ve dördüncüden belirgindir. 2/4’te ise her iki vuruşta bir <strong>aynı güçte</strong> kuvvetli zaman gelir.</p>', govde: function (g, t) {
         var T = t.tahta(), p = t.ritim(T.kap, { olculer: [dortluk('4/4'), dortluk('4/4')], olcu: '4/4', etiket: function (k) { return KIS[R.OLCU['4/4'].vurgu[k % 4]]; } });
         ['2/4', '4/4'].forEach(function (id) { T.dugme('▶ ' + id, function () { var v = R.OLCU[id].vurgu; p.guncelle({ olculer: [dortluk(id), dortluk(id)], olcu: id, etiket: function (k) { return KIS[v[k % v.length]]; } }); T.yaz(id === '2/4' ? 'DÜM tık DÜM tık: güçlü vuruşlar eşit.' : 'DÜM tık TEK tık: üçüncü vuruş daha hafif.'); cal(id, id === '2/4' ? 4 : 2, 96, 'vurgu', p); }, true); }); T.yaz('Art arda dinle, 3. vuruşu karşılaştır.');
       } },
-      { baslik: 'Usul: Türk müziğinde ölçü', metin: '<p>Türk müziğinde ölçü kalıplarına <strong>usul</strong> denir ve vuruşlar <strong>düm</strong> (kuvvetli), <strong>tek</strong> gibi hecelerle söylenir. Hem sayısı hem de darplarının sırası usulü belirler.</p>', govde: function (g, t) {
+      { baslik: 'Usul: Türk müziğinde ölçü', metin: '<p>Türk müziğinde ölçü kalıplarına <strong>usul</strong> denir. Usul ellerle dize vurulur: <strong>düm</strong> kuvvetli vuruştur, sağ elle; <strong>tek</strong> daha hafiftir, sol elle. Bu vuruşların her birine <strong>darp</strong> denir.</p>', govde: notlu(function (g, t) {
         var T = t.tahta(), p = t.ritim(T.kap, { olculer: [R.oku('2 4 4')], olcu: '4/4' });
         var K = { '2/4': ['4 4', ['düm', 'tek'], ['dum', 'tek']], '3/4': ['4 4 4', ['düm', 'tek', 'tek'], ['dum', 'tek', 'tek']], '4/4': ['2 4 4', ['düm', 'te', 'ke'], ['dum', 'tek', 'tek']] };
         function goster(id, ses) { var k = K[id], r = R.oku(k[0]); p.guncelle({ olculer: [r, r], olcu: id, etiket: function (x) { return k[1][x % r.length]; }, renk: null }); T.yaz('<strong>' + O.DARP[id][0] + '</strong>: ' + id + ', ' + O.DARP[id][1] + '.');
           if (ses) { var o = [], sn = 60 / 88 / R.TIK; for (var i = 0; i < 4; i++) { var tk = 0; r.forEach(function (e, j) { o.push({ t: (i * R.OLCU[id].tik + tk) * sn, tini: k[2][j], v: j ? .8 : 1 }); tk += R.tik(e); }); } Z.cal(o, { sure: 4 * R.OLCU[id].tik * sn }); } }
         IDS.forEach(function (id) { T.dugme('▶ ' + O.DARP[id][0], function () { goster(id, true); }, true); }); goster('4/4', false);
-      } },
-      { baslik: 'Ölçü çizgisini kendin koy', metin: '<p>Çizgisi olmayan bir ritimde baştan başlayıp değerleri topla; toplam ölçü sayısına ulaşınca <strong>çizgiyi çek</strong> ve yeniden saymaya başla.</p>', govde: function (g, t) {
+      }, 'Usulü yalnızca vuruş sayısı belirlemez; düm ve teklerin <strong>geliş sırası</strong> da önemlidir. “Düm – tek – tek” yerine “düm – düm – tek” vurursan sayı yine üçtür ama yürüyüş değişir. Okurken değil vururken öğrenilir: söyleyerek dizine vur.') },
+      { baslik: 'Ölçü çizgisini kendin koy', metin: '<p>Çizgisi olmayan bir ritimde baştan başlayıp değerleri topla; toplam ölçü sayısına ulaşınca <strong>çizgiyi çek</strong> ve yeniden saymaya başla.</p>', govde: notlu(function (g, t) {
         var T = t.tahta(), r, id, sec = {}, p = t.ritim(T.kap, { olculer: [[]], olcu: '3/4', cizgisiz: true, tikla: function (b) { if (!b.ara) return; if (sec[b.ara]) delete sec[b.ara]; else sec[b.ara] = M.RENK.mavi; p.guncelle({ ayraclar: sec }); } });
         function yeni() { id = M.pick(IDS); r = R.uret({ olcu: id, hucre: 'temel', say: 3, uzun: 45 }); sec = {}; p.guncelle({ olculer: [[].concat.apply([], r)], olcu: id, ayraclar: sec }); T.yaz(id + '’lük ölçü: 2 çizgi koy. İki notanın arasına dokun.'); }
         T.dugme('Denetle', function () { var d = O.olcuSinirlari(r), n = 0, c = {}; Object.keys(sec).forEach(function (k) { var ok = d.indexOf(+k) >= 0; if (ok) n++; c[k] = ok ? M.RENK.yesil : M.RENK.kirmizi; }); p.guncelle({ ayraclar: c }); T.yaz(n === d.length && Object.keys(sec).length === d.length ? 'Tamam! Her ölçü ' + R.OLCU[id].ust + ' dörtlük.' : 'Yeşil çizgiler doğru, kırmızılar yanlış yerde. Baştan toplayarak yeniden dene.'); });
         T.dugme('Göster', function () { var c = {}; O.olcuSinirlari(r).forEach(function (k) { c[k] = M.RENK.yesil; }); p.guncelle({ ayraclar: c }); }); T.dugme('⟳ Yeni', yeni); yeni();
-      } }
+      }, 'Çizgi, notaların sayısına göre değil <strong>sürelerinin toplamına</strong> göre çekilir. Bu yüzden bir ölçüde iki, ötekinde altı nota olabilir.') }
     ] });
   }
   var kabuk = M.ModulKabugu.kur({ kesfet: kesfet, ogren: ogren, test: function (panel) {

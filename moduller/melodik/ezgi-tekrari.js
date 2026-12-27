@@ -1,5 +1,5 @@
 /* Modül 07 · Ezgi Tekrarı — Keşfet → Öğren → Test
-   Akış: kısa ezgi çalınır; ilk nota porte ve klavyede verilmiştir; öğrenci kalan notaları sırayla dizekte (hayalet nota ile) ya da klavyede girer. */
+   Akış: kısa ezgi çalınır; ilk nota porte ve klavyede verilmiştir; öğrenci kalan notaları sırayla portede (hayalet nota ile) ya da klavyede girer. */
 (function (M) {
   'use strict';
   var P = M.Perde, E = M.Enstruman, D = M.Dizi, Z = M.Ezgi, MOD = M.modul('ezgi-tekrari');
@@ -118,7 +118,7 @@
       M.$$('#k-uz [data-p]', panel).forEach(function (b) { b.classList.toggle('on', +b.dataset.p === st.tip && mod === 'ornek'); });
       var o = ozet(mel);
       M.$('#k-ad', panel).textContent = mod === 'ornek' ? 'Örnek ezgi · ' + mel.length + ' nota' : (mel.length ? 'Kendi ezgin · ' + mel.length + ' nota' : 'Kendi ezgin · henüz nota yok');
-      M.$('#k-bilgi', panel).innerHTML = '<p class="dizi-ust"><strong>' + kacis(T.ad) + '</strong> · ' + (T.donanim.adet ? 'dizek başında ' + kacis(D.donanimMetni(T.donanim)) : 'dizek başında ♯/♭ işareti yok') + ' · ilk nota <strong>' + (mel.length ? kacis(oktavAd(mel[0])) : '—') + '</strong>' +
+      M.$('#k-bilgi', panel).innerHTML = '<p class="dizi-ust"><strong>' + kacis(T.ad) + '</strong> · ' + (T.donanim.adet ? 'porte başında ' + kacis(D.donanimMetni(T.donanim)) : 'porte başında ♯/♭ işareti yok') + ' · ilk nota <strong>' + (mel.length ? kacis(oktavAd(mel[0])) : '—') + '</strong>' +
         (mel.length > 1 ? ', son nota <strong>' + kacis(oktavAd(mel[mel.length - 1])) + '</strong> · ' + o.adim + ' basamak, ' + o.atla + ' atlama' : '') + '</p>' +
         '<p class="dizi-alt">Seslerin karışık ya da basamaklı gelmesi gibi ayarlar için piyanonun altındaki 3 seçeneği inceleyebilirsin.</p>';
       M.$('#k-zincir', panel).innerHTML = zincirHtml(mel, -1);
@@ -317,7 +317,7 @@
 
     /* ADIM 5: kılavuzlu aktarma (puansız; hatada nazik ipucu, üçüncü denemede nota gösterilir) */
     function adimPratik(g) {
-      metin('Şimdi kendin dene — <strong>puan yok</strong>. Ezgi çalar, <strong>ilk nota verilir</strong> (mavi). Sıradaki notayı porteye (fareni dizeğe götür, hayalet nota çıkar) ya da klavyeye tıkla. ' +
+      metin('Şimdi kendin dene — <strong>puan yok</strong>. Ezgi çalar, <strong>ilk nota verilir</strong> (mavi). Sıradaki notayı porteye (fareni portenin üzerine götür, hayalet nota çıkar) ya da klavyeye tıkla. ' +
         'Yanlış olursa ipucu alırsın: önce yön, sonra aralığın boyu; üçüncü denemede nota gösterilir.');
       var C = C0, mel, k, miss, bitti;
       var t = alan(g, { aciklama: 'Aktarma pratiği',
@@ -435,7 +435,7 @@
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
         '</div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest != null ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest != null ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('ezgi-test-seviye', ayar.seviye); kurulum(); });
@@ -448,7 +448,7 @@
     function basla() {
       M.Ses.baslat();
       if (ayar.seviye === 2 && E.secim === 'piyano') E.sec('rastgele');     /* İleri: her soruda farklı tını (araç çubuğundan değiştirilebilir) */
-      yonerge('Ezgi çalar, ilk nota verilir. Kalan notaları sırayla dizekte ya da klavyede göster, sonra “Cevabı kontrol et”e bas.');
+      yonerge('Ezgi çalar, ilk nota verilir. Kalan notaları sırayla portede ya da klavyede göster, sonra “Cevabı kontrol et”e bas.');
       durum = { n: 0, dogru: 0, sure: 0, tekrar: 0, soru: null, kilit: false, onceki: null, t0: 0, giren: [], notaT: 0, notaD: 0, verilen: null, hiz: ayar.hiz };
       panel.innerHTML = arac(null, 'q-enst') + '<div class="quiz"><div class="quiz-sol"><div class="ust-alan">' +
         '<div class="test-ust"><span class="adim-sayac" id="q-sayac"></span><div class="ilerleme" aria-hidden="true"><i id="q-bar" style="width:0"></i></div></div>' +
@@ -569,7 +569,8 @@
         calMel(q.mel, null);
       } else {
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = dogruSay + ' / ' + (q.n - 1) + ' nota doğru. Yeşil: duyduğun ezgi, kırmızı: senin girdiğin. İkisini de ayrı ayrı dinle.';
+        var iy = durum.sonuc.indexOf(false), ilkYanlis = 'İlk fark ' + (iy + 1) + '. notada: ezgi ' + q.mel[iy - 1].ad + ' → ' + q.mel[iy].ad + ', ' + adimMetni(q.mel[iy].d - q.mel[iy - 1].d).replace(/^\S+ /, '') + '.';
+        gb.textContent = dogruSay + ' / ' + (q.n - 1) + ' nota doğru. ' + ilkYanlis + ' Yeşil: ezgi, kırmızı: senin girdiğin.';
         M.$('#q-sen', panel).hidden = false; M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
         calMel(q.mel, null);
       }
@@ -598,8 +599,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Ezgilerin tamamı doğru: ' + d + ' · Notaların %' + yuz + '’i doğru · Soru başına ortalama ' + ort + ' sn · ' + tk + ' kez “Tekrar çal”.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Ezgileri kulağınızla porteye aktarıyorsunuz.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Ezgiyi cümlelere bölüp yönünü ve atlamalarını takip etmeyi Öğren sekmesinde tekrar deneyin.' : 'Öğren sekmesindeki adımlarla tekrar çalışın; “Yavaş” hız ve “Tekrar çal” size yardımcı olur.') + '</p>' +
+        '<p>Ezgilerin tamamı doğru: ' + d + ' · Notaların %' + yuz + '’i doğru · Soru başına ortalama ' + ort + ' sn · ' + tk + ' kez “Tekrar çal”.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Ezgileri kulağınla porteye aktarıyorsun.' : yildiz >= 1 ? 'İyi gidiyorsun. Ezgiyi cümlelere bölüp yönünü ve atlamalarını takip etmeyi Öğren sekmesinde tekrar dene.' : 'Öğren sekmesindeki adımlarla tekrar çalış; “Yavaş” hız ve “Tekrar çal” sana yardımcı olur.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

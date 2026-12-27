@@ -46,6 +46,8 @@
   }
 
   /* ---------------- ÖĞREN ---------------- */
+  /* adımın altına kısa bir “neden / dikkat” notu ekler */
+  function notlu(govde, not) { return function (g, t) { govde(g, t); t.blok('<p class="ipucu">' + not + '</p>'); }; }
   function ogren(panel) {
     function metroAlan(t, dugmeler, o) {
       var T = t.tahta(); T.kap.innerHTML = '<div class="metro"><div class="metro-sayi"><span>♩</span></div>' + lambaHtml(4) + '</div>';
@@ -57,22 +59,22 @@
       T.yaz(o); return T;
     }
     M.OgrenAkisi.kur(panel, { enst: false, adimlar: [
-      { baslik: 'Vuruş nedir?', metin: '<p>Saatin tik takı gibi, vuruşların <strong>arası hep eşittir</strong>. Müzik hızlansa da yavaşlasa da vuruş kendi içinde düzenli kalır.</p>', govde: function (g, t) {
+      { baslik: 'Vuruş nedir?', metin: '<p>Saatin tik takı gibi, vuruşların <strong>arası hep eşittir</strong>. Müzik hızlansa da yavaşlasa da vuruş kendi içinde düzenli kalır.</p>', govde: notlu(function (g, t) {
         metroAlan(t, [{ ad: '▶ Düzenli vuruş', bpm: 72, not: 'Her ışık eşit aralıkla yanıyor. Ayağınla eşlik et.' }], 'Dinle ve ayağınla vur.');
         var T = t.tahta(); T.kap.innerHTML = '<div class="q-gizli"><span>Bu bir vuruş dizisi mi?</span></div>';
         T.dugme('▶ Düzensiz vuruş', function () { var x = 0; Z.cal([0, .55, 1.6, 1.95, 3.0, 3.4, 4.5].map(function (y) { x = y; return { t: y, tini: 'klik' }; }), { sure: x + .5 }); T.yaz('Aralar eşit değil: buna ayağınla eşlik edemezsin.'); });
         T.yaz('Karşılaştır: aralar eşit değilse vuruş duygusu oluşmaz.');
-      } },
-      { baslik: 'Tempo: vuruşun hızı', metin: '<p>Tempo sayısı büyüdükçe vuruşlar <strong>sıklaşır</strong>. ♩ = 60 saniyede bir vuruştur; ♩ = 120 bunun iki katı hızlıdır.</p>', govde: function (g, t) {
+      }, '<strong>Vuruş ile ritim aynı şey değildir.</strong> Bir şarkı söylerken ayağın vuruşu, hecelerin ritmi verir. Heceler sıklaşır, seyrekleşir; ayağın hep aynı hızda gider.') },
+      { baslik: 'Tempo: vuruşun hızı', metin: '<p>Tempo sayısı büyüdükçe vuruşlar <strong>sıklaşır</strong>. ♩ = 60 saniyede bir vuruştur; ♩ = 120 bunun iki katı hızlıdır.</p>', govde: notlu(function (g, t) {
         metroAlan(t, [{ ad: '♩ = 60', bpm: 60, adet: 8, not: 'Saniyede bir vuruş.' }, { ad: '♩ = 90', bpm: 90, not: 'Bir buçuk kat hızlı.' }, { ad: '♩ = 120', bpm: 120, adet: 16, not: 'Saniyede iki vuruş: 60’ın iki katı.' }], 'Sırayla dinle: 60, 90, 120.');
-      } },
+      }, 'Tempo, sesin yüksekliğini de gürlüğünü de değiştirmez. Hızlı çalan bir parça daha tiz ya da daha gür olmak zorunda değildir.') },
       { baslik: 'Tempo terimleri', metin: '<p>Notaların başında tempo İtalyanca bir sözcükle de yazılabilir: <strong>Adagio</strong> ağır, <strong>Andante</strong> yürüyüş hızında, <strong>Allegro</strong> çabuk demektir.</p>', govde: function (g, t) {
         metroAlan(t, M.TEMPO.map(function (x) { var b = Math.round((x.a + x.b) / 2); return { ad: x.ad, bpm: b, adet: Math.round(b / 9), not: '<strong>' + x.ad + '</strong>: ' + x.anlam + ', yaklaşık ' + x.a + '–' + x.b + '.' }; }), 'Bir terime dokun, hızını duy.');
       } },
-      { baslik: 'Vuruşu içinden sürdür', metin: '<p>Sınavda metronom yoktur; <strong>vuruşu içinden</strong> saymalısın. Metronom bir süre susacak: saymayı bırakma, geri geldiğinde onunla aynı anda olup olmadığına bak.</p>', govde: function (g, t) {
+      { baslik: 'Vuruşu içinden sürdür', metin: '<p>Sınavda metronom yoktur; <strong>vuruşu içinden</strong> saymalısın. Metronom bir süre susacak: saymayı bırakma, geri geldiğinde onunla aynı anda olup olmadığına bak.</p>', govde: notlu(function (g, t) {
         function s(b, n) { return { ad: '♩ = ' + b + ' · ' + n + ' vuruş sessiz', bpm: b, adet: 8 + n + 4, sessiz: function (i) { return i >= 8 && i < 8 + n; }, not: '8 vuruş sesli, ' + n + ' vuruş sessiz, sonra yeniden sesli.', son: 'Metronom döndüğünde saydığın vuruşla çakıştı mı?' }; }
         metroAlan(t, [s(80, 4), s(80, 8), s(66, 8)], 'Önce 4 vuruşluk sessizlikle başla.');
-      } },
+      }, '<strong>Yavaş olan daha zordur:</strong> boşluk uzadıkça tahminin kayar. 66’da zorlanırsan her vuruşu içinden ikiye böl: “bir-ve, iki-ve”.') },
       { baslik: 'Birlikte vur ve gecikme ayarı', metin: '<p>Metronomla birlikte vur. Hep aynı miktarda geç görünüyorsan bunun nedeni <strong>cihazının ses gecikmesi</strong> olabilir (özellikle kablosuz kulaklıkta). “Gecikmeyi ayarla” bunu testlerden düşer.</p>', govde: function (g, t) {
         var T = t.tahta(); T.kap.innerHTML = '<div class="metro"><div class="metro-sayi"><span>♩ = 80</span></div>' + lambaHtml(4) + '</div>'; T.yaz('▶ ile başlat, ışıkla birlikte vur.');
         var metro = null, vur = [], d = t.blok(''), bilgi = t.blok('', 'q-serit'), son = null;

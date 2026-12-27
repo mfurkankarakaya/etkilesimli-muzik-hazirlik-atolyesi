@@ -35,6 +35,8 @@
     document.addEventListener('mha:sekme', function (e) { if (e.detail.sekme !== 'kesfet') M.Ses.durdur(); });
     agac();
   }
+  /* adımın altına kısa bir “neden / dikkat” notu ekler */
+  function notlu(govde, not) { return function (g, t) { govde(g, t); t.blok('<p class="ipucu">' + not + '</p>'); }; }
   function ogren(panel) {
     function ornek(t, liste, ilk) {
       var T = t.tahta(), p = t.ritim(T.kap, { olculer: [R.oku(liste[0].r)], olcu: liste[0].olcu || '4/4', sayim: true });
@@ -42,18 +44,18 @@
       T.yaz(ilk); return T;
     }
     M.OgrenAkisi.kur(panel, { adimlar: [
-      { baslik: 'Her değer bir öncekinin yarısı', metin: '<p>Birlikten başlayıp her adımda ikiye böl: <strong>birlik → ikilik → dörtlük → sekizlik → on altılık</strong>. Adındaki sayı, bir birliğe kaç tane sığdığını söyler.</p>', govde: function (g, t) {
+      { baslik: 'Her değer bir öncekinin yarısı', metin: '<p>Birlikten başlayıp her adımda ikiye böl: <strong>birlik → ikilik → dörtlük → sekizlik → on altılık</strong>. Adındaki sayı, bir birliğe kaç tane sığdığını söyler.</p>', govde: notlu(function (g, t) {
         ornek(t, [{ ad: 'Birlik', r: '1', not: 'Bir birlik 4 dörtlük sürer.' }, { ad: 'İkilik', r: '2 2', not: 'İki ikilik.' }, { ad: 'Dörtlük', r: '4 4 4 4', not: 'Dört dörtlük: her vuruşa bir nota.' }, { ad: 'Sekizlik', r: '8 8 8 8 8 8 8 8', not: 'Her vuruşa iki sekizlik.' }, { ad: 'On altılık', r: '16 16 16 16 16 16 16 16 16 16 16 16 16 16 16 16', bpm: 66, not: 'Her vuruşa dört on altılık.' }], 'Sırayla dinle; alttaki sayılar vuruşlardır.');
-      } },
-      { baslik: 'Simgeyi oku', metin: '<p>Birlik ve ikiliğin içi <strong>boştur</strong>; ikilikte sap vardır. Dörtlük doludur. Sekizlikte <strong>bir</strong>, on altılıkta <strong>iki</strong> bayrak bulunur; yan yana gelince bayrakların yerini <strong>kiriş</strong> alır.</p>', govde: function (g, t) {
+      }, '<strong>Dörtlük kaç saniye sürer?</strong> Tek cevabı yok, tempoya bağlı: ♩ = 60’ta bir, ♩ = 120’de yarım saniye. Değişmeyen şey oranlardır; ikilik her tempoda dörtlüğün iki katıdır.') },
+      { baslik: 'Simgeyi oku', metin: '<p>Birlik ve ikiliğin içi <strong>boştur</strong>; ikilikte sap vardır. Dörtlük doludur. Sekizlikte <strong>bir</strong>, on altılıkta <strong>iki</strong> bayrak bulunur; yan yana gelince bayrakların yerini <strong>kiriş</strong> alır.</p>', govde: notlu(function (g, t) {
         ornek(t, [{ ad: 'Bayraklı', r: '4 8 r8 r4 8 r8', not: 'Tek başına sekizlik: bir bayrak.' }, { ad: 'Kirişli', r: '8 8 16 16 16 16 8 16 16 4', not: 'Aynı vuruştaki notalar kirişle bağlanır.' }], 'Aynı değerin iki yazılışı: bayraklı ve kirişli.');
-      } },
-      { baslik: 'Suslar da sayılır', metin: '<p>Her nota değerinin bir <strong>susu</strong> vardır. Sus boyunca ses çıkmaz ama <strong>vuruş sürer</strong>. Birlik sus çizginin altına asılır, ikilik sus çizginin üstüne oturur.</p>', govde: function (g, t) {
+      }, 'Bayrak çoğaldıkça nota uzamaz, <strong>kısalır</strong>. Kiriş ise süreyi hiç değiştirmez; yalnızca aynı vuruşa ait notaları bir arada gösterir.') },
+      { baslik: 'Suslar da sayılır', metin: '<p>Her nota değerinin bir <strong>susu</strong> vardır. Sus boyunca ses çıkmaz ama <strong>vuruş sürer</strong>. Birlik sus çizginin altına asılır, ikilik sus çizginin üstüne oturur.</p>', govde: notlu(function (g, t) {
         ornek(t, [{ ad: 'Dörtlük sus', r: '4 r4 4 r4', not: '2. ve 4. vuruş sessiz.' }, { ad: 'Sekizlik sus', r: '4 r8 8 4 r8 8', not: 'Vuruşun başı sessiz, ses ikinci yarıda.' }, { ad: 'İkilik sus', r: '2 r2', not: 'İki vuruş ses, iki vuruş sessizlik.' }, { ad: 'Birlik sus', r: '4 4 2|r1', not: 'İkinci ölçü tümüyle sessiz.' }], 'Sus gelince içinden saymayı bırakma.');
-      } },
-      { baslik: 'Nokta süreyi yarısı kadar uzatır', metin: '<p>Notanın yanındaki <strong>nokta</strong>, değerin yarısını ekler: noktalı ikilik 2 + 1 = 3 dörtlük; noktalı dörtlük 1 + ½ = 1½ dörtlük, yani <strong>üç sekizlik</strong>.</p>', govde: function (g, t) {
+      }, 'Sus “hiçbir şey yok” demek değildir, ölçüde yer kaplar. Müzik dururken de sayman bu yüzden gerekir; saymayan, sonraki notaya erken girer.') },
+      { baslik: 'Nokta süreyi yarısı kadar uzatır', metin: '<p>Notanın yanındaki <strong>nokta</strong>, değerin yarısını ekler: noktalı ikilik 2 + 1 = 3 dörtlük; noktalı dörtlük 1 + ½ = 1½ dörtlük, yani <strong>üç sekizlik</strong>.</p>', govde: notlu(function (g, t) {
         ornek(t, [{ ad: 'Noktalı ikilik', r: '2. 4', not: '3 vuruş + 1 vuruş.' }, { ad: 'Noktalı dörtlük', r: '4. 8 4 4', not: '1½ vuruş + ½ vuruş = 2 vuruş.' }, { ad: 'Noktalı sekizlik', r: '8. 16 8. 16 4 4', bpm: 66, not: '¾ vuruş + ¼ vuruş = 1 vuruş.' }], 'Noktalı notayı tamamlayan küçük değere dikkat et.');
-      } },
+      }, 'Nokta her notaya aynı süreyi eklemez. İkiliğe bir dörtlük, dörtlüğe bir sekizlik ekler; çünkü eklediği şey notanın <strong>kendi</strong> yarısıdır.') },
       { baslik: 'Ölçüyü tamamla', metin: '<p>Eksik ölçüde önce <strong>var olanı topla</strong>, sonra ölçü sayısından çıkar. Kalan süreye denk gelen değeri seç. Burada puan yok; istediğin kadar dene.</p>', govde: function (g, t) {
         var T = t.tahta(), p = t.ritim(T.kap, { olculer: [], olcu: '4/4', bitis: false, sayim: true }), eks, kal, id, d = t.blok('<div class="palet">' + ['2.', '2', '4.', '4', '8.', '8', '16', 'r2', 'r4', 'r8'].map(function (x) { return '<button type="button" class="palet-dugme" data-d="' + x + '" aria-label="' + R.ad(R.oku(x)[0]) + '">' + simge(R.oku(x)[0]) + '</button>'; }).join('') + '</div>');
         function yeni() { var r; id = M.pick(['2/4', '3/4', '4/4']); do { r = R.uret({ olcu: id, hucre: M.pick(['temel', 'orta', 'noktali']), say: 1, kapanis: false, enAz: 2 })[0]; } while (r.length < 3); eks = r.slice(0, -1); kal = R.OLCU[id].tik - R.toplam(eks); p.guncelle({ olculer: [eks], olcu: id, bitis: false, renk: null }); T.yaz(id + '’lük ölçüyü bir değerle tamamla.'); }

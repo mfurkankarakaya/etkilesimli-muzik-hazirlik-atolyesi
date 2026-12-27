@@ -24,6 +24,8 @@
 
   var TUR = A.TUR, SIRATUR = A.SIRA, CEV = A.CEVRIM;
   var MAV = '#5B5BD6', KOYU = '#2B2F45', YESIL = '#12A58A', KIRMIZI = '#E5566D', TURUNCU = '#D9822B';
+  /* yanlış cevapta türün kulakta ayırt edilen yanı */
+  var AYIRT = { maj: 'Majörde 3’lü büyük, 5’li tamdır: parlak ve oturmuş.', min: 'Minörde 3’lü küçük, 5’li tamdır: koyu ama oturmuş.', dim: 'Eksikte 3’lü küçük, 5’li dardır: sıkışık duyulur.', aug: 'Artıkta 3’lü büyük, 5’li geniştir: havada kalır.' };
   var ACC_AD = { '-1': '♭', '0': '♮', '1': '♯' };
 
   /* ---------- akor ↔ porte / klavye ---------- */
@@ -241,7 +243,7 @@
 
     /* ADIM 3: eksik ve artık */
     function adimEksikArtik(g) {
-      metin('<p>Majörden hareketle: <strong>eksik</strong> üç sesde 3’lü <em>ve</em> 5’li birer yarım ses alçalır (K3 + K3, 5’li <strong>eksik</strong>); <strong>artık</strong> üç sesde 5’li bir yarım ses yükselir (B3 + B3, 5’li <strong>artık</strong>). Turuncu notalar, majöre göre <strong>değişen</strong> seslerdir. Tuşla kök seç, düğmelerle dinle.</p>');
+      metin('<p>Majörden hareketle: <strong>eksik</strong> üç seste 3’lü <em>ve</em> 5’li birer yarım ses alçalır (K3 + K3, 5’li <strong>eksik</strong>); <strong>artık</strong> üç seste 5’li bir yarım ses yükselir (B3 + B3, 5’li <strong>artık</strong>). Turuncu notalar, majöre göre <strong>değişen</strong> seslerdir. Tuşla kök seç, düğmelerle dinle.</p>');
       var kok = { harf: 0, acc: 0 }, tur = 'maj';
       var t = alan(g, { aciklama: 'Majör, minör, eksik, artık', klavye: function (m) { var r = kokKey(SIRATUR, kok)(m); if (r) { kok = { harf: r.harf, acc: r.acc }; goster(tur); } } });
       function goster(tr) {
@@ -363,7 +365,7 @@
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
         '</div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('akor-test-seviye', ayar.seviye); kurulum(); });
@@ -458,7 +460,7 @@
       } else {
         var sAd = (verAk ? verAk.ad : TUR[durum.sec.t].ad) + (ayar.seviye === 2 ? ', ' + CEV[sCev].ad : '');
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = 'Duyulan (yeşil): ' + ad + '. Sen ' + (ayar.seviye === 2 ? TUR[durum.sec.t].ad + ', ' + CEV[sCev].ad : TUR[durum.sec.t].ad) + ' dedin' + (verSv ? ' (kırmızı)' : '') + '. İkisini de dinle.';
+        gb.textContent = 'Duyulan (yeşil): ' + ad + '. Sen ' + (ayar.seviye === 2 ? TUR[durum.sec.t].ad + ', ' + CEV[sCev].ad : TUR[durum.sec.t].ad) + ' dedin' + (verSv ? ' (kırmızı)' : '') + '. ' + (durum.sec.t === q.tur ? 'Tür doğru; bastaki ses akorun ' + ['kökü', '3’lüsü', '5’lisi'][q.cev] + '.' : AYIRT[q.tur]);
         if (verSv) M.$('#q-sen', panel).hidden = false;
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
         arpej(q.sv, function () {}, null, true);
@@ -487,8 +489,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn' + (ip ? ' · ' + ip + ' kez “Arpej ipucu”' : '') + '.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Üç sesleri kulağınızla ayırıyorsunuz.' : yildiz >= 1 ? 'İyi gidiyorsunuz. 3’lünün ve 5’linin yarım ses oynamasını Öğren sekmesinde tekrar dinleyin.' : 'Öğren sekmesindeki adımlarla tekrar çalışın; “Arpej ipucu” sesleri ayırır.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn' + (ip ? ' · ' + ip + ' kez “Arpej ipucu”' : '') + '.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Üç sesli akorları kulağınla ayırıyorsun.' : yildiz >= 1 ? 'İyi gidiyorsun. 3’lünün ve 5’linin yarım ses oynamasını Öğren sekmesinde tekrar dinle.' : 'Öğren sekmesindeki adımlarla tekrar çalış; “Arpej ipucu” sesleri ayırır.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

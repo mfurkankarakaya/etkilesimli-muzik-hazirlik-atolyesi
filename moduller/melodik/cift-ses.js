@@ -52,7 +52,7 @@
       '<div class="ust-alan"><div class="adim-baslik"><h2>İki sesi aynı anda dinle</h2><span class="adim-sayac">Keşfet</span></div>' +
       '<div class="yazi-alan"><div class="anlat"><p>Klavyeden ya da portedeki çizgi ve aralıklardan <strong>iki ses</strong> seç; ya da aşağıdan hazır bir çift ses seç. Notalar portede <strong>üst üste</strong> yazılır: alttaki <strong>pes</strong>, üstteki <strong>tiz</strong> sestir.</p></div></div></div>' +
       '<div class="govde-alan"><div class="tahta">' +
-        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Ok tuşlarıyla ses seçin, Enter ile dinleyin."></div>' +
+        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Ok tuşlarıyla ses seç, Enter ile dinle."></div>' +
         '<div class="tahta-bilgi" aria-live="polite"><div class="bilgi-sol"><div class="aralik-ad nota-oku--bos" id="k-ad">Önce bir ses seç</div><div class="zincir" id="k-zincir"></div></div>' +
         '<span class="bilgi-dugmeler"><span class="secici secici--mini" role="radiogroup" aria-label="Çalma biçimi"><button type="button" class="cip-dugme" role="radio" data-m="0" aria-checked="' + !ayri + '">Birlikte</button><button type="button" class="cip-dugme" role="radio" data-m="1" aria-checked="' + ayri + '">Ayrı → birlikte</button></span>' +
         '<button type="button" class="dugme-ince" id="k-cal">▶ Çal</button></span></div>' +
@@ -365,7 +365,7 @@
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
         '</div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('cift-test-seviye', ayar.seviye); kurulum(); });
@@ -376,7 +376,7 @@
     }
 
     function basla() {
-      M.Ses.baslat(); yonerge('İki ses birlikte verilir; verilen pes sesten yola çıkarak duyduğun tiz sesi dizekte ya da klavyede göster.');
+      M.Ses.baslat(); yonerge('İki ses birlikte verilir; verilen pes sesten yola çıkarak duyduğun tiz sesi portede ya da klavyede göster.');
       durum = { n: 0, dogru: 0, sure: 0, ipucu: 0, soru: null, kilit: false, onceki: null, t0: 0, sec: [], midi: [] };
       panel.innerHTML = arac(null, 'q-enst') + '<div class="quiz"><div class="quiz-sol"><div class="ust-alan">' +
         '<div class="test-ust"><span class="adim-sayac" id="q-sayac"></span><div class="ilerleme" aria-hidden="true"><i id="q-bar" style="width:0"></i></div></div>' +
@@ -389,7 +389,7 @@
         '<div class="quiz-sag"><div class="cift-secim" id="q-secim"><div class="cift-yuva dolu" data-y="0"></div><div class="cift-yuva" data-y="1"></div></div>' +
         '<div id="q-klavye"></div></div></div>';
       M.EnstrumanSecici.kur(M.$('#q-enst', panel), { kompakt: true });
-      /* Temel/Orta: tiz ses dizekte de işaretlenebilir (hayalet nota önizlemesiyle); İleri: değiştiricili sesler için yalnız klavye */
+      /* Temel/Orta: tiz ses portede de işaretlenebilir (hayalet nota önizlemesiyle); İleri: değiştiricili sesler için yalnız klavye */
       porte = M.Porte.kur(M.$('#q-porte', panel), { anahtar: ayar.anahtar, notlar: [], maksYukseklik: sigdir(),
         tikla: ayar.seviye < 2 ? function (pos) { tus(P.midi(ayar.anahtar, pos, 0)); } : null, hayaletImlec: ayar.seviye < 2 });
       klavye = M.Klavye.kur(M.$('#q-klavye', panel), { oktav: 4, tikla: tus });
@@ -404,7 +404,7 @@
       soru();
     }
 
-    /* Pes ses her soruda dizekte ve klavyede sabit/görünür; öğrenci yalnız tiz sesi gösterir */
+    /* Pes ses her soruda portede ve klavyede sabit/görünür; öğrenci yalnız tiz sesi gösterir */
     function secimGoster() {
       var q = durum.soru, yu = M.$$('.cift-yuva', panel), dolu = durum.sec[1] != null;
       yu[0].innerHTML = '<small>1 · Pes ses (verildi)</small><b>' + kacis(adNota(q.k1)) + '</b>';
@@ -432,7 +432,7 @@
       durum.soru = q; durum.onceki = q; durum.kilit = false; durum.verilen = null; durum.sec = []; durum.midi = []; durum.t0 = performance.now();
       M.$('#q-sayac', panel).textContent = 'Soru ' + (durum.n + 1) + ' / ' + SORU;
       M.$('#q-bar', panel).style.width = (durum.n / SORU * 100) + '%';
-      M.$('#q-gb', panel).className = 'geri-bildirim'; M.$('#q-gb', panel).textContent = 'Pes ses verildi. Duyduğun tiz sesi dizekte ya da klavyede göster.';
+      M.$('#q-gb', panel).className = 'geri-bildirim'; M.$('#q-gb', panel).textContent = 'Pes ses verildi. Duyduğun tiz sesi portede ya da klavyede göster.';
       M.$('#q-ileri', panel).hidden = true; M.$('#q-sen', panel).hidden = true;
       M.$('#q-cap', panel).textContent = ayar.seviye < 2 ? 'Pes ses verildi · tiz sesi göster' : 'Pes ses verildi · tiz sesi klavyede göster';
       pesVer();
@@ -463,7 +463,7 @@
         ciftCal(q.lo, q.hi, false);
       } else {
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = 'Duyulan (yeşil) ' + adNota(q.k1) + ' (pes) ve ' + adNota(q.k2) + ' (tiz) idi (' + q.ad + '). Sen tiz ses olarak ' + PC_AD[durum.sec[1]] + ' dedin. İkisini de dinle.';
+        gb.textContent = 'Duyulan (yeşil) ' + adNota(q.k1) + ' (pes) ve ' + adNota(q.k2) + ' (tiz) idi (' + q.ad + '). Sen tiz ses olarak ' + PC_AD[durum.sec[1]] + ' dedin; ' + Math.abs(sc.hi - q.hi) + ' yarım ses fazla ' + (sc.hi < q.hi ? 'pes' : 'tiz') + '. İkisini de dinle.';
         M.$('#q-sen', panel).hidden = false;
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
         ciftCal(q.lo, q.hi, false);
@@ -492,8 +492,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn' + (ip ? ' · ' + ip + ' kez “Ayrı çal” ipucu' : '') + '.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Çift sesleri kulağınızla çözüyorsunuz.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Önce pes sesi sabitleyip sonra tiz sesi aramayı Öğren sekmesinde tekrar deneyin.' : 'Öğren sekmesindeki adımlarla tekrar çalışın; “Ayrı çal” size yol gösterir.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn' + (ip ? ' · ' + ip + ' kez “Ayrı çal” ipucu' : '') + '.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Çift sesleri kulağınla çözüyorsun.' : yildiz >= 1 ? 'İyi gidiyorsun. Önce pes sesi sabitleyip sonra tiz sesi aramayı Öğren sekmesinde tekrar dene.' : 'Öğren sekmesindeki adımlarla tekrar çalış; “Ayrı çal” sana yol gösterir.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

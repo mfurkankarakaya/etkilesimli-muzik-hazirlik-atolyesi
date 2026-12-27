@@ -26,6 +26,8 @@
     document.addEventListener('mha:sekme', function (e) { if (e.detail.sekme !== 'kesfet') M.Ses.durdur(); });
     kur();
   }
+  /* adımın altına kısa bir “neden / dikkat” notu ekler */
+  function notlu(govde, not) { return function (g, t) { govde(g, t); t.blok('<p class="ipucu">' + not + '</p>'); }; }
   function ogren(panel) {
     function dikteAdim(ritim, olcu, deg, ilk, ek) { return function (g, t) {
       var r = ritim.split('|').map(R.oku), T = t.tahta(), a = yaziAlani(T, t.blok(''), { olcu: olcu, say: r.length, deg: deg, ritim: t.ritim, degisti: function (x, tam) { dg.disabled = !tam; } });
@@ -36,10 +38,10 @@
       T.dugme('Göster', function () { a.y.ayarla(r); T.yaz('Doğru yazılışı bu.'); }); T.yaz(ilk);
     }; }
     M.OgrenAkisi.kur(panel, { adimlar: [
-      { baslik: 'Önce vuruşları say', metin: '<p>İlk dinleyişte yazma. Ön sayımı izle ve <strong>her vuruşta kaç ses</strong> duyduğunu parmağınla say: 1 ses = dörtlük, 2 eşit ses = iki sekizlik.</p>', govde: dikteAdim('4 8 8 4 4', '4/4', ['4', '8'], 'Hangi vuruşta iki ses var?') },
-      { baslik: 'Uzayan sesi yakala', metin: '<p>Vuruş geldiği hâlde yeni ses duyulmuyorsa ya nota <strong>uzuyordur</strong> ya da <strong>sus</strong> vardır. Ses sürüyorsa ikilik, kesildiyse dörtlük ve sus yaz.</p>', govde: dikteAdim('2 4 4|4 r4 2', '4/4', ['2', '4', 'r4'], '2. vuruşta ses sürüyor mu, kesiliyor mu?') },
+      { baslik: 'Önce vuruşları say', metin: '<p>İlk dinleyişte yazma. Ön sayımı izle ve <strong>her vuruşta kaç ses</strong> duyduğunu parmağınla say: 1 ses = dörtlük, 2 eşit ses = iki sekizlik.</p>', govde: notlu(dikteAdim('4 8 8 4 4', '4/4', ['4', '8'], 'Hangi vuruşta iki ses var?'), 'Neden hemen yazmıyoruz? Gözün kâğıttayken kulağın sonraki vuruşu kaçırır. Bir dinleyişi yalnızca duymaya ayırmak, sonrakileri kısaltır.') },
+      { baslik: 'Uzayan sesi yakala', metin: '<p>Vuruş geldiği hâlde yeni ses duyulmuyorsa ya nota <strong>uzuyordur</strong> ya da <strong>sus</strong> vardır. Ses sürüyorsa ikilik, kesildiyse dörtlük ve sus yaz.</p>', govde: notlu(dikteAdim('2 4 4|4 r4 2', '4/4', ['2', '4', 'r4'], '2. vuruşta ses sürüyor mu, kesiliyor mu?'), 'Piyanoda uzun nota yavaş yavaş söner; sönmesini sus sanma. Kuşkuya düşersen çalgıyı yan flüt ya da keman yap: ses sürüyorsa açıkça duyulur.') },
       { baslik: 'İskelet, sonra ayrıntı', metin: '<p>İkinci dinleyişte yalnızca <strong>vuruş başlarını</strong> kesinleştir, üçüncüde hızlı notaları yaz. Bir vuruşta dört eşit ses on altılıktır; “uzun-kısa-kısa” ise sekizlik + iki on altılık.</p>', govde: dikteAdim('4 16 16 16 16 8 16 16 4', '4/4', ['4', '8', '16'], '2. ve 3. vuruşlar farklı: ikisini karşılaştır.', function (T, a) { T.dugme('İskeleti göster', function () { a.y.ayarla([R.oku('4 4 4 4')]); T.yaz('Dört vuruşun başları bunlar. “Temizle” deyip ayrıntılarıyla yaz.'); }); }) },
-      { baslik: 'Yazdığını geri oku', metin: '<p>Son dinleyişte yazmayı bırak, kalemini notaların üzerinde gezdirerek <strong>yazdığını izle</strong>. Her ölçünün toplamı ölçü sayısını tutmalı; tutmuyorsa hata oradadır.</p>', govde: dikteAdim('4 8 8 r4|8 8 4 4', '3/4', ['2', '4', '8', 'r4', 'r8'], '3/4: her ölçü üç dörtlük.') },
+      { baslik: 'Yazdığını geri oku', metin: '<p>Son dinleyişte yazmayı bırak, kalemini notaların üzerinde gezdirerek <strong>yazdığını izle</strong>. Her ölçünün toplamı ölçü sayısını tutmalı; tutmuyorsa hata oradadır.</p>', govde: notlu(dikteAdim('4 8 8 r4|8 8 4 4', '3/4', ['2', '4', '8', 'r4', 'r8'], '3/4: her ölçü üç dörtlük.'), 'Toplam tutuyorsa ritim kesin doğru demek değildir: “dörtlük – iki sekizlik” ile “iki sekizlik – dörtlük” aynı süreyi doldurur. Toplam yanlışı gösterir, doğruyu kulağın onaylar.') },
       { baslik: 'Kendi başına', metin: '<p>Sıra sende: her basışta yeni bir ritim gelir. Dinlemeyi <strong>üçle sınırla</strong>; sınavda da sayılı dinleme hakkın olacak.</p>', govde: function (g, t) {
         var r, n = 0, T = t.tahta(), a, dn;
         function yeni() { r = R.uret({ olcu: '4/4', hucre: 'orta', say: 1, enAz: 3 }); n = 0; dn.textContent = '▶ Dinle (3 hak)'; dn.disabled = false; a.y.temizle(); T.yaz('Bir ölçü 4/4.'); }

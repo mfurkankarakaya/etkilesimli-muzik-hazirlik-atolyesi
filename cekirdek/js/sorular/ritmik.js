@@ -232,6 +232,23 @@
     goster: function (q, a) { a.gb('Ritmi dinle, sonra aynısını vur.'); a.vurus(q); }
   };
 
+  /* Yanlış seçilen yazılışta iki ritmin ilk ayrıldığı vuruşu söyler (basit ölçüler: vuruş = dörtlük) */
+  function ritimFarki(q) {
+    return function (i, ok) {
+      if (ok) return '';
+      var ol = R.OLCU[q.olcu], b = ol.grup[0], A = R.baslangiclar(q.r), B = R.baslangiclar(q.ops[i]);
+      function vurusta(l, v) { return l.filter(function (x) { return Math.floor(x.t / b) === v; }).map(function (x) { return x.t + ':' + x.sure; }); }
+      function say(n) { return n ? n + ' ses başlıyor' : 'yeni ses başlamıyor'; }
+      for (var v = 0; v < ol.grup.length * q.r.length; v++) {
+        var x = vurusta(A, v), y = vurusta(B, v);
+        if (x.join() === y.join()) continue;
+        return 'Duyduğun ritim yeşil çerçeveli. İlk fark ' + (Math.floor(v / ol.grup.length) + 1) + '. ölçü, ' + (v % ol.grup.length + 1) + '. vuruş: ' +
+          (x.length === y.length ? 'ses sayısı aynı ama süreleri farklı.' : 'duyduğunda ' + say(x.length) + ', seçtiğinde ' + say(y.length) + '.');
+      }
+      return '';
+    };
+  }
+
   /* ================= R05 · Ritim Dikte ================= */
   var DIKTE = [
     { say: { '2/4': 2, '3/4': 1, '4/4': 1 }, h: 'temel', deg: ['2', '4', '8'] },
@@ -255,7 +272,7 @@
       var ol = R.OLCU[q.olcu];
       if (q.tip === 'sec') {
         a.porteKap.innerHTML = '<div class="q-gizli"><b>' + ol.ad + '</b><span>' + q.r.length + ' ölçü çalınır; doğru yazılışı seç</span></div>'; a.gb('Bir ölçü sayımdan sonra ritim başlar.');
-        a.dinle(dikteCal(q)); a.ritimSecenekler(q.ops, q.olcu, q.dogru); return;
+        a.dinle(dikteCal(q)); a.ritimSecenekler(q.ops, q.olcu, q.dogru, { sonra: ritimFarki(q) }); return;
       }
       var p = a.ritim({ olculer: [], olcu: q.olcu, sayim: true, bitis: false, aciklama: 'Yazdığın ritim' }), renk = null, d = a.ekle('');
       var y = M.RitimYazici.kur(d, { olcu: q.olcu, say: q.r.length, degerler: q.deg, degisti: function (o, tam) { p.guncelle({ olculer: o, bitis: tam }); on.disabled = !tam; } });
@@ -300,7 +317,7 @@
       var ol = R.OLCU[q.olcu];
       if (q.tip === 'oku') {
         a.porteKap.innerHTML = '<div class="q-gizli"><b>' + ol.ad + '</b><span>Hangi yazılış çalındı?</span></div>'; a.gb('Bir ölçü sayımdan sonra ritim başlar.');
-        a.dinle(dikteCal(q)); a.ritimSecenekler(q.ops, q.olcu, q.dogru); return;
+        a.dinle(dikteCal(q)); a.ritimSecenekler(q.ops, q.olcu, q.dogru, { sonra: ritimFarki(q) }); return;
       }
       if (q.tip === 'cal') { a.gb('Ritim yazılı. Dinle, sonra okuyarak vur.'); a.vurus(q, { gorunur: true }); return; }
       var hedef = R.senkoplar(q.r, ol)[0], sec = null, p = a.ritim({ olculer: q.r, olcu: q.olcu, sayim: true, aciklama: 'Ritim: ' + q.r.map(R.yaz).join(' | '), tikla: function (b) {

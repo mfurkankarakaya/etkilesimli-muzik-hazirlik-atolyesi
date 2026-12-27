@@ -79,6 +79,13 @@
     });
     return en;
   }
+  /* yanlış cevapta türün kulakta ayırt edilen yanı */
+  var AYIRT = {
+    maj: 'Majörü 3. sesinden tanı: kökten 2 tam ses yukarıda, parlak.',
+    dmin: 'Doğal minör sona tam sesle varır; 7. ses köke çekilmez.',
+    hmin: 'Armonik minörü 6. ve 7. ses arasındaki geniş adımdan tanı.',
+    mmin: 'Melodik minör, minör başlar, majör gibi biter.'
+  };
   var TUR_ACIKLAMA = {
     maj: 'T T Y T T T Y · 3–4 ve 7–8. sesler arası yarım ses.',
     dmin: 'T Y T T Y T T · 2–3 ve 5–6. sesler arası yarım ses.',
@@ -345,7 +352,7 @@
 
     /* ADIM 5: donanımdan ton bulma (kural gösterilir; tahmin yok) */
     function adimDonanim(g) {
-      metin('<p><strong>Donanım</strong> (anahtardan sonraki ♯ ya da ♭ işaretleri) tonu söyler. <strong>♯ ile:</strong> son diyezin <strong>yarım ses üstü</strong> = Majör kök. <strong>♭ ile:</strong> sondan bir önceki bemol = Majör kök (tek bemolde Fa Majör). <strong>Rölatif minör</strong>, Majör kökün 6. sesidir. İşaret sayısını değiştir, kuralı izle.</p>');
+      metin('<p><strong>Donanım</strong>, anahtardan sonraki ♯ ya da ♭ işaretleridir. <strong>♯:</strong> son diyez majörün 7. sesidir; <strong>yarım ses üstü</strong> köktür. <strong>♭:</strong> son bemol 4. sestir; <strong>sondan bir önceki</strong> köktür (tek bemolde Fa Majör). <strong>Rölatif minör</strong> majörün 6. sesinden başlar. İşaret sayısını değiştir, kuralı izle.</p>');
       var n = 2, tur = 1;
       var t = alan(g, { altyazi: '', aciklama: 'Donanım ve ton', klavye: function (m) { cal(m, { sure: 0.8 }); } });
       var SH = ['Fa', 'Do', 'Sol', 'Re', 'La', 'Mi', 'Si'], FL = ['Si', 'Mi', 'La', 'Re', 'Sol', 'Do', 'Fa'];
@@ -482,7 +489,7 @@
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
         '</div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('dizi-test-seviye', ayar.seviye); kurulum(); });
@@ -554,7 +561,7 @@
         M.$('#q-ileri', panel).hidden = false;
       } else {
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = 'Duyulan dizi ' + q.ton.ad + ' idi (' + desen + '); sen ' + s.ton.ad + ' dedin. Porteye bak, ikisini de dinle.';
+        gb.textContent = 'Duyulan dizi ' + q.ton.ad + ' idi (' + desen + '); sen ' + s.ton.ad + ' dedin. ' + (q.ton.tur === s.ton.tur ? 'Tür doğru, kök farklı: donanımı yeniden say.' : AYIRT[q.ton.tur]);
         M.$('#q-sen', panel).hidden = false;
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
@@ -583,8 +590,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Dizileri ve tonları kulağınızla ve gözünüzle ayırıyorsunuz.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Armonik ve melodik minörün yükselen seslerini Öğren sekmesinde tekrar dinleyin.' : 'Öğren sekmesindeki adımlarla tekrar çalışın; her dizinin T-Y kalıbına bakın.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Dizileri ve tonları kulağınla ve gözünle ayırıyorsun.' : yildiz >= 1 ? 'İyi gidiyorsun. Armonik ve melodik minörün yükselen seslerini Öğren sekmesinde tekrar dinle.' : 'Öğren sekmesindeki adımlarla tekrar çalış; her dizinin T-Y kalıbına bak.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

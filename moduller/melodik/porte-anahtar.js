@@ -34,15 +34,15 @@
       arac('k-anahtar', 'k-enst') +
       '<div class="ust-alan"><div class="adim-baslik"><h2 id="k-baslik"></h2><span class="adim-sayac">Keşfet</span></div><div class="yazi-alan"><div class="anlat" id="k-ipucu"></div></div></div>' +
       '<div class="govde-alan"><div class="tahta">' +
-        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Yukarı ve aşağı ok tuşlarıyla nota seçin, Enter ile dinleyin."></div>' +
-        '<div class="tahta-bilgi" aria-live="polite"><div class="nota-oku nota-oku--bos" id="k-ad">Bir çizgiye ya da aralığa dokunun</div><div class="zincir" id="k-zincir"></div></div>' +
+        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Yukarı ve aşağı ok tuşlarıyla nota seç, Enter ile dinle."></div>' +
+        '<div class="tahta-bilgi" aria-live="polite"><div class="nota-oku nota-oku--bos" id="k-ad">Bir çizgiye ya da aralığa dokun</div><div class="zincir" id="k-zincir"></div></div>' +
       '</div></div>';
     var ad = M.$('#k-ad', panel), zincir = M.$('#k-zincir', panel), ipucu = M.$('#k-ipucu', panel), kbaslik = M.$('#k-baslik', panel), kap = M.$('#k-porte', panel);
 
     function yaz() {
       var a = P.ANAHTAR[anahtar];
       kbaslik.textContent = a.ad;
-      ipucu.innerHTML = '<p>Renkli çizgi: ' + a.cizgi + ' <strong>' + a.refAd + '</strong> notasını gösterir. Diğer notaları o çizgiden sayarak bulursunuz.</p>';
+      ipucu.innerHTML = '<p>Renkli çizgi: ' + a.cizgi + ' <strong>' + a.refAd + '</strong> notasını gösterir. Öteki notaları o çizgiden sayarak bulursun.</p>';
     }
     function ciz() {
       var a = P.ANAHTAR[anahtar];
@@ -71,7 +71,7 @@
     });
     M.AnahtarSecici.kur(M.$('#k-anahtar', panel), {
       baslangic: anahtar,
-      degisti: function (id) { anahtar = id; M.depo.yaz('anahtar', id); secili = null; ad.classList.add('nota-oku--bos'); ad.textContent = 'Bir çizgiye ya da aralığa dokunun'; zincir.innerHTML = ''; yaz(); ciz(); }
+      degisti: function (id) { anahtar = id; M.depo.yaz('anahtar', id); secili = null; ad.classList.add('nota-oku--bos'); ad.textContent = 'Bir çizgiye ya da aralığa dokun'; zincir.innerHTML = ''; yaz(); ciz(); }
     });
     M.EnstrumanSecici.kur(M.$('#k-enst', panel), { kompakt: true });
     kap.addEventListener('keydown', function (e) {
@@ -121,7 +121,7 @@
       tahta(g, { anahtar: 'sol', notlar: [{ pos: 2, renk: '#5B5BD6' }, { pos: 5, renk: '#E5566D' }], yan: yan, altyazi: '<span style="color:#5B5BD6;font-weight:700">Mavi nota 2. çizgide</span>, <span style="color:#E5566D;font-weight:700">kırmızı nota 3. aralıkta</span>.', aciklama: 'Çizgiler ve aralıklar' });
     }
     function adimAnahtar(g) {
-      metin(g, '<p><strong>Anahtar</strong>, portede hangi notanın nerede olduğunu söyler: gösterdiği çizgideki notanın adını belirler. Üç ailesi vardır: <strong>Sol</strong>, <strong>Fa</strong> ve <strong>Do</strong> (Alto, Tenor). Renkli çizgi anahtarın çizgisidir; <em>Dinle</em> ile duyun.</p>');
+      metin(g, '<p><strong>Anahtar</strong>, portede hangi notanın nerede olduğunu söyler: gösterdiği çizgideki notanın adını belirler. Üç ailesi vardır: <strong>Sol</strong>, <strong>Fa</strong> ve <strong>Do</strong> (Alto, Tenor). Anahtar değişince aynı çizginin adı da değişir: 2. çizgi, Sol anahtarında Sol, Fa anahtarında Si’dir.</p>');
       var ic = document.createElement('div'); ic.className = 'iki-sutun'; g.appendChild(ic);
       [['sol', 'Sol anahtarı', '2. çizgi Sol'], ['fa', 'Fa anahtarı', '4. çizgi Fa'], ['alto', 'Do anahtarı · Alto', '3. çizgi Do'], ['tenor', 'Do anahtarı · Tenor', '4. çizgi Do']].forEach(function (a) {
         var k = document.createElement('div'); k.className = 'mini-tahta'; ic.appendChild(k);
@@ -134,7 +134,7 @@
       });
     }
     function adimAlfabe(g) {
-      metin(g, '<p>Alfabe yedi harflidir: <strong>Do Re Mi Fa Sol La Si</strong>. Çizgiden aralığa, aralıktan çizgiye geçtikçe <strong>bir harf</strong> ilerlersiniz: yukarı çıkarken ileri, inerken geri sayılır; Si’den sonra yine Do gelir. Notayı bulmak için anahtarın çizgisinden başlayıp ona kadar sayın.</p>');
+      metin(g, '<p>Alfabe yedi harflidir: <strong>Do Re Mi Fa Sol La Si</strong>. Çizgiden aralığa, aralıktan çizgiye geçtikçe <strong>bir harf</strong> ilerlersin: yukarı çıkarken ileri, inerken geri sayılır; Si’den sonra yine Do gelir. Notayı bulmak için anahtarın çizgisinden başlayıp ona kadar say.</p>');
       var nl = [];
       for (var i = 0; i < 8; i++) nl.push({ pos: -2 + i, etiket: P.ad(P.dizin('sol', -2 + i)), renk: '#2B2F45' });
       var t = tahta(g, { anahtar: 'sol', notlar: nl, aciklama: 'Do’dan Do’ya diziyi gösteren porte' });
@@ -152,15 +152,15 @@
       b.style.marginTop = '.2rem';
     }
     function adimEk(g) {
-      metin(g, '<p>Porte yetmediğinde notanın çizgisi <strong>ek çizgi</strong> olarak kısa kısa çizilir. Porteden aşağı doğru <em>alt ek çizgiler</em>, yukarı doğru <em>üst ek çizgiler</em> gelir; sayma kuralı değişmez. Notaya dokunarak dinleyin: Sol anahtarındaki <strong>Do</strong> (orta Do) porteden bir alt ek çizgi aşağıdadır.</p>');
+      metin(g, '<p>Porte yetmediğinde notanın çizgisi <strong>ek çizgi</strong> olarak kısa kısa çizilir. Porteden aşağı doğru <em>alt ek çizgiler</em>, yukarı doğru <em>üst ek çizgiler</em> gelir; sayma kuralı değişmez. Notaya dokun, dinle: Sol anahtarındaki <strong>Do</strong> (orta Do) porteden bir alt ek çizgi aşağıdadır.</p>');
       var nl = [{ pos: -4, etiket: 'La' }, { pos: -2, etiket: 'Do' }, { pos: 10, etiket: 'La' }, { pos: 12, etiket: 'Do' }].map(function (n) { return Object.assign(n, { renk: '#2B2F45' }); });
       tahta(g, {
-        anahtar: 'sol', notlar: nl, altyazi: 'Notalara dokunarak sesini dinleyin.', aciklama: 'Ek çizgili notalar',
+        anahtar: 'sol', notlar: nl, altyazi: 'Notalara dokun, sesini dinle.', aciklama: 'Ek çizgili notalar',
         tikla: function (p) { cal(P.midi('sol', p, 0), { sure: 1 }); }
       });
     }
     function adimIsaret(g) {
-      metin(g, '<p><strong>Diyez (♯)</strong> notayı yarım ses <em>yükseltir</em>, <strong>bemol (♭)</strong> yarım ses <em>alçaltır</em>, <strong>bekar (♮)</strong> daha önce konan işareti iptal eder. İşaret her zaman notanın <strong>önüne</strong> yazılır. Dinleyin: Fa, Fa diyez, Fa bekar; Si, Si bemol, Si bekar.</p>');
+      metin(g, '<p><strong>Diyez (♯)</strong> notayı yarım ses <em>yükseltir</em>, <strong>bemol (♭)</strong> yarım ses <em>alçaltır</em>, <strong>bekar (♮)</strong> daha önce konan işareti iptal eder. İşaret her zaman notanın <strong>önüne</strong> yazılır. Bekar notayı “alçaltmaz”, yalnızca eski hâline döndürür.</p>');
       var seri = [
         { pos: 1, acc: 0, etiket: 'Fa' }, { pos: 1, acc: 1, etiket: 'Fa diyez' }, { pos: 1, acc: 0, bekar: true, etiket: 'Fa bekar' },
         { pos: 4, acc: 0, etiket: 'Si' }, { pos: 4, acc: -1, etiket: 'Si bemol' }, { pos: 4, acc: 0, bekar: true, etiket: 'Si bekar' }
@@ -223,7 +223,7 @@
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div>' +
         '<div class="arac-grup"><span class="arac-et">Ses</span><div class="secici"><button type="button" class="cip-dugme" role="switch" id="t-ses" aria-checked="' + ayar.ses + '">Notayı çal</button></div></div></div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('porte-test-seviye', ayar.seviye); kurulum(); });
@@ -293,7 +293,7 @@
         butonlar[i].classList.add('yanlis'); butonlar[dogruAd].classList.add('dogru');
         var z = P.zincir(ayar.anahtar, s.pos).map(function (n) { return n.ad; }).join(' → ');
         gb.className = 'geri-bildirim yanlis';
-        gb.textContent = 'Doğrusu ' + dogruAdMetin + '. Anahtarın çizgisinden sayın: ' + z + (s.acc && ayar.seviye === 2 ? ' (' + (s.acc > 0 ? 'diyez' : 'bemol') + ' işaretine dikkat)' : '') + '.';
+        gb.textContent = 'Doğrusu ' + dogruAdMetin + '. Anahtarın çizgisinden say: ' + z + (s.acc && ayar.seviye === 2 ? ' (' + (s.acc > 0 ? 'diyez' : 'bemol') + ' işaretine dikkat)' : '') + '.';
         porte.guncelle({ vurgu: { pos: P.ANAHTAR[ayar.anahtar].ref, renk: 'rgba(91,91,214,.35)' } });
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
@@ -319,8 +319,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : '') + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Bir sonraki adıma hazırsınız.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Anahtarın çizgisinden sayma alışkanlığını pekiştirin.' : 'Öğren sekmesindeki adımlara bir göz atıp tekrar deneyin.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucun!' : '') + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Bir sonraki adıma hazırsın.' : yildiz >= 1 ? 'İyi gidiyorsun. Anahtarın çizgisinden sayma alışkanlığını pekiştir.' : 'Öğren sekmesindeki adımlara bir göz atıp tekrar dene.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Sonraki: ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';

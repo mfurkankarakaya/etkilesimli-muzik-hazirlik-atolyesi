@@ -63,8 +63,8 @@
       '<div class="ust-alan"><div class="adim-baslik"><h2>Sesi dinle, yerini gör</h2><span class="adim-sayac">Keşfet</span></div>' +
       '<div class="yazi-alan"><div class="anlat"><p>Klavyedeki bir tuşa ya da portedeki bir çizgiye veya aralığa dokun. Sesin <strong>adı</strong>, <strong>oktavı</strong> ve portedeki yeri kartın altında yazar. Orta Do, <strong>Do4</strong>’tür.</p></div></div></div>' +
       '<div class="govde-alan"><div class="tahta">' +
-        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Yukarı ve aşağı ok tuşlarıyla ses seçin, Enter ile dinleyin."></div>' +
-        '<div class="tahta-bilgi" aria-live="polite"><div class="nota-oku nota-oku--bos" id="k-ad">Bir tuşa ya da çizgiye dokunun</div><div class="zincir" id="k-zincir"></div></div>' +
+        '<div id="k-porte" tabindex="0" role="application" aria-label="Porte. Yukarı ve aşağı ok tuşlarıyla ses seç, Enter ile dinle."></div>' +
+        '<div class="tahta-bilgi" aria-live="polite"><div class="nota-oku nota-oku--bos" id="k-ad">Bir tuşa ya da çizgiye dokun</div><div class="zincir" id="k-zincir"></div></div>' +
       '</div><div id="k-klavye"></div></div>';
     var ad = M.$('#k-ad', panel), zincir = M.$('#k-zincir', panel), kap = M.$('#k-porte', panel);
 
@@ -309,7 +309,7 @@
         '<div class="ust-alan ayar-alan"><div class="adim-baslik"><h2>Test ayarları</h2><span class="adim-sayac">' + SORU + ' soru</span></div>' +
         '<div class="ayar-satir"><div class="arac-grup"><span class="arac-et">Seviye</span><div class="secici" role="radiogroup" aria-label="Seviye">' +
         SEVIYELER.map(function (s, i) { return '<button type="button" class="cip-dugme" role="radio" data-s="' + i + '" aria-checked="' + (i === ayar.seviye) + '">' + s.ad + ' <small>' + s.not + '</small></button>'; }).join('') + '</div></div></div></div>' +
-        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucunuz: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
+        '<div class="baslat-seridi"><p><b>' + SORU + ' soru</b> · ' + SEVIYELER[ayar.seviye].ad + ' seviye' + (enBest ? ' · En iyi sonucun: <b>' + enBest + ' / ' + SORU + '</b>' : '') + '</p>' +
         '<button type="button" class="dugme dugme--kat" id="t-basla">Teste başla →</button></div>';
       M.$$('[data-s]', panel).forEach(function (b) {
         b.addEventListener('click', function () { ayar.seviye = +b.dataset.s; M.depo.yaz('tekses-test-seviye', ayar.seviye); kurulum(); });
@@ -355,6 +355,8 @@
     }
 
     /* verilen ses sınıfını, hedefe en yakın oktavda çal */
+    /* fark: cevap − doğru (yarım ses) */
+    function farkMetni(fark) { return 'Aradığın ses, bastığından ' + Math.abs(fark) + ' yarım ses daha ' + (fark < 0 ? 'tiz' : 'pes') + '. İkisini de dinle.'; }
     function yakin(pcDeger, hedef) {
       var m = hedef - pc(hedef) + pcDeger; if (m - hedef > 6) m -= 12; if (hedef - m > 6) m += 12; return m;
     }
@@ -408,7 +410,7 @@
         if (dogruBtn != null) butonlar[dogruBtn].classList.add('dogru');
         gb.className = 'geri-bildirim yanlis';
         var ver = yazim(yakin(verilenPc, s.midi), false).ad;
-        gb.textContent = 'Duyduğun ses ' + dogruAd + ' idi (' + P.yerAdi(s.pos) + '); sen ' + ver + ' dedin. Portede yerine bak, tekrar dinle.';
+        gb.textContent = 'Duyduğun ses ' + dogruAd + ' idi (' + P.yerAdi(s.pos) + '); sen ' + ver + ' dedin. ' + farkMetni(yakin(verilenPc, s.midi) - s.midi);
         M.$('#q-sen', panel).hidden = false;
         M.$('#q-ileri', panel).hidden = false; M.$('#q-ileri', panel).focus({ preventScroll: true });
       }
@@ -438,8 +440,8 @@
         '<div class="sonuc"><p class="adim-sayac">' + SEVIYELER[ayar.seviye].ad + ' seviye · ' + kacis(P.ANAHTAR[ayar.anahtar].ad) + '</p>' +
         '<div class="buyuk">' + d + ' / ' + SORU + '</div>' +
         '<div class="yildizlar" aria-label="' + yildiz + ' yıldız">' + '★'.repeat(yildiz) + '<span style="color:#D9D5E3">' + '★'.repeat(3 - yildiz) + '</span></div>' +
-        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucunuz!' : (eski ? ' En iyi sonucunuz: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
-        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Kulağınız referanssız da yerini buluyor.' : yildiz >= 1 ? 'İyi gidiyorsunuz. Her seste önce referans Do’ya göre yukarı mı aşağı mı diye düşünün.' : 'Öğren sekmesindeki alıştırmaları deneyip tekrar çalışın.') + '</p>' +
+        '<p>Soru başına ortalama ' + ort + ' sn.' + (yeniRekor ? ' Yeni en iyi sonucun!' : (eski ? ' En iyi sonucun: ' + eski + ' / ' + SORU + '.' : '')) + '</p>' +
+        '<p style="color:var(--muted)">' + (yildiz === 3 ? 'Harika! Kulağın referanssız da yerini buluyor.' : yildiz >= 1 ? 'İyi gidiyorsun. Her seste önce referans Do’ya göre yukarı mı aşağı mı diye düşün.' : 'Öğren sekmesindeki alıştırmaları deneyip tekrar çalış.') + '</p>' +
         '<div class="sonuc-eylem"><button type="button" class="dugme dugme--kat" id="s-tekrar">Tekrar dene</button>' +
         '<button type="button" class="dugme dugme--cizgi" id="s-ogren">Öğren’e dön</button>' +
         (SONRAKI ? '<a class="dugme dugme--cizgi" href="' + SONRAKI.id + '.html">Modül ' + (SONRAKI.no < 10 ? '0' : '') + SONRAKI.no + ' · ' + kacis(SONRAKI.ad) + ' →</a>' : '') + '</div></div>';
